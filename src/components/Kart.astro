@@ -1,0 +1,11 @@
+---
+import { puan } from '../lib/data';
+const { k, oran = '2 / 3', durum = '' } = Astro.props;
+const alt = [k.year, k.platform].filter(Boolean).join(', ');
+---
+<div class="kart" style={`--oran:${oran}`}>
+  <div class="gorsel">{k.image && <img src={k.image} alt="" loading="lazy" referrerpolicy="no-referrer" />}</div>
+  {typeof k.score === 'number' && <span class:list={['puan', k.favorite && 'favori']} title={k.favorite ? 'Favorim' : undefined}>{puan(k.score)}</span>}
+  <strong>{k.title}</strong>
+  <small>{alt}{alt && durum ? ', ' : ''}{durum}</small>
+</div>

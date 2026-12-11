@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Kart from '../components/Kart.astro';
+import { KATEGORILER, SLUGLAR, yeniden, ortalama } from '../lib/data';
+
+export function getStaticPaths() {
+  return SLUGLAR.map((kategori) => ({ params: { kategori } }));
+}
+const { kategori } = Astro.params;
+const K = KATEGORILER[kategori];
+const liste = yeniden(K.veri);
+const durumlar = [...new Set(K.veri.map((k) => k.status))];
+---
+<Base baslik={K.baslik} aktif={kategori}>
+  <section class="liste-ust">
+    <h1>{K.baslik}</h1>
+    <p>{K.veri.length} kayıt, ortalama puan {ortalama(K.veri)}.</p>
+  </section>
+
+  <form class="suzgec" id="suzgec" role="search" onsubmit="return false">
+    <label>Ara<input type="search" id="q" placeholder="Başlık yaz" autocomplete="off" /></label>
+    <label>Durum
+      <select id="durum">
+        <option value="">Hepsi</option>
+        {durumlar.map((d) => <option value={d}>{K.durum[d] ?? d}</option>)}
+      </select>
+    </label>
+    <label>Sıra
+      <select id="sira">
+        <option value="yeni">En yeni</option>
+        <option value="puan">Puana göre</option>
+        <option value="ad">Alfabetik</option>
+      </select>
+    </label>
+  </form>
+
+  <ul class:list={['izgara', kategori === 'oyun' && 'yatay']} id="liste">
+    {liste.map((k, i) => (
+      <li data-ad={k.title.toLocaleLowerCase('tr')} data-durum={k.status} data-puan={k.score ?? -1} data-i={i}>
+        <Kart k={k} oran={K.oran} durum={K.durum[k.status] ?? ''} />
+      </li>
+    ))}
+  </ul>
+  <p class="bos" id="bos" hidden>Bu filtreyle eşleşen kayıt yok. Aramayı kısalt ya da durumu “Hepsi” yap.</p>
+</Base>
+
+<script>
+  const ul = document.getElementById('liste')!;
+  const ogeler = [...ul.children] as HTMLElement[];
+  const q = document.getElementById('q') as HTMLInputElement;
+  const durum = document.getElementById('durum') as HTMLSelectElement;
+  const sira = document.getElementById('sira') as HTMLSelectElement;
+  const bos = document.getElementById('bos')!;
+  function uygula() {
+    const metin = q.value.trim().toLocaleLowerCase('tr');
+    let gorunen = 0;
+    ogeler.forEach((li) => {
+      const uyar = (!metin || li.dataset.ad!.includes(metin)) && (!durum.value || li.dataset.durum === durum.value);
+      li.hidden = !uyar; if (uyar) gorunen++;
+    });
+    const s = sira.value;
+    [...ogeler].sort((a, b) =>
+      s === 'puan' ? Number(b.dataset.puan) - Number(a.dataset.puan)
+      : s === 'ad' ? a.dataset.ad!.localeCompare(b.dataset.ad!, 'tr')
+      : Number(a.dataset.i) - Number(b.dataset.i)
+    ).forEach((li) => ul.appendChild(li));
+    bos.hidden = gorunen > 0;
+  }
+  [q, durum, sira].forEach((el) => el.addEventListener('input', uygula));
+</script>
