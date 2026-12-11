@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Günlüğüm</title>
+<meta name="description" content="Oynadığım ve izlediğim her şeyin kişisel kaydı.">
+<link rel="icon" href="/assets/icons/favicon.png">
+<meta name="theme-color" content="#ffe94a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-sayfa="ana">
+<header class="ust">
+  <a class="marka" href="/">Günlüğüm</a>
+  <nav aria-label="Bölümler">
+    <a href="/oyun/">Oyunlar</a>
+    <a href="/film/">Filmler</a>
+    <a href="/dizi/">Diziler</a>
+    <a href="/anime/">Animeler</a>
+    <a href="/ara/">Ara</a>
+    <a href="/istatistik/">İstatistik</a>
+    <a href="/kisiler/">Kişiler</a>
+    <a href="/technopat/">Technopat</a>
+    </nav>
+</header>
+<main>
+<section class="kapak">
+  <h1>Günlüğüm</h1>
+  <div class="defter" id="defter" aria-label="Arşiv sayıları"></div>
+</section>
+<section class="bolum" id="suan" hidden>
+  <h2>Şu an</h2>
+  <div class="sirt" id="suan-liste"></div>
+</section>
+<section class="bolum">
+  <h2>Dört raf</h2>
+  <div class="levhalar" id="raflar"></div>
+</section>
+<section class="bolum">
+  <h2>Yılın favorileri</h2>
+  <div id="favoriler"></div>
+</section>
+<section class="bolum">
+  <h2>Son eklenenler</h2>
+  <ul class="izgara" id="son"></ul>
+</section>
+</main>
+<footer class="alt"><p>Umut Melih Akyol. Puanlar ve notlar tamamen kişisel.</p></footer>
+<script src="/scripts/app.js" defer></script>
+</body>
+</html>
