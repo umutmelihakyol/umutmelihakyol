@@ -1,0 +1,96 @@
+/* Günlüğüm: zine / brütalist katman. Tüm eski stillerden sonra yüklenir; yalnızca görünümü değiştirir. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&display=swap');
+
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e6e6e3; --paper: #fff; --card: #fff; --card-2: #f0f0ed;
+  --ink: #000; --mute: #333; --line: #000;
+  --acc: #2a3cff; --acc2: #000; --accink: #fff;
+  --yes: #0a7a2f; --no: #c4001a;
+  --surface-2: #ececea; --surface-3: #ffe94a; --glass: #fff;
+  --zine-sari: #ffe94a; --zine-sariink: #000;
+  --r: 0; --shadow: 6px 6px 0 #000; --sh1: 3px 3px 0 #000; --sh2: 8px 8px 0 #000;
+  --font-body: 'Courier Prime', 'Courier New', monospace;
+  --font-display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --cizgi: 3px solid var(--line);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0d0d; --paper: #1a1a1a; --card: #1a1a1a; --card-2: #242424;
+  --ink: #f2f2ee; --mute: #cfcfca; --line: #f2f2ee;
+  --acc: #ffe94a; --acc2: #f2f2ee; --accink: #000;
+  --yes: #6fe08f; --no: #ff6b6b;
+  --surface-2: #242424; --surface-3: #3a3500; --glass: #1a1a1a;
+  --zine-sari: #ffe94a; --zine-sariink: #000;
+  --shadow: 6px 6px 0 #f2f2ee; --sh1: 3px 3px 0 #f2f2ee; --sh2: 8px 8px 0 #f2f2ee;
+}
+
+*, *::before, *::after { border-radius: 0 !important; }
+*:not(:hover) { transition: none !important; }
+html, body { background: var(--bg) !important; }
+body { font: 400 1.0625rem/1.5 var(--font-body) !important; color: var(--ink) !important; }
+body::before { display: none !important; }
+::selection { background: var(--zine-sari); color: #000; }
+:focus-visible { outline: 4px solid var(--acc) !important; outline-offset: 3px !important; }
+::-webkit-scrollbar-thumb { background: var(--ink) !important; border: 2px solid var(--bg) !important; }
+
+h1, h2, h3, h4, h5, h6, .cx-title, .brand { font-family: var(--font-display) !important; font-weight: 400 !important; line-height: .95 !important; letter-spacing: -.01em !important; font-style: normal !important; text-transform: none !important; }
+h1 { font-size: clamp(2.5rem, 9vw, 6.5rem) !important; }
+a, a:visited { color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--acc); color: var(--accink); }
+
+/* Üst bant ve gezinme */
+header.top, .tech-page-top, .gw-topbar, .admin-page .top { background: var(--zine-sari) !important; color: var(--zine-sariink) !important; border: 0 !important; border-bottom: var(--cizgi) !important; box-shadow: none !important; }
+header.top *, .tech-page-top *, .gw-topbar * { color: var(--zine-sariink); }
+header.top h1, .tech-page-top h1, .gw-topbar h1, .admin-page .top h1 { font-size: clamp(1.5rem, 4vw, 2.2rem) !important; }
+.folio-nav, .tech-nav, .admin-nav { border: 0 !important; border-bottom: var(--cizgi) !important; background: var(--paper) !important; box-shadow: none !important; gap: 0 !important; }
+.folio-nav a, .tech-nav a, .admin-nav .tab-btn { color: var(--ink) !important; font-weight: 700 !important; text-decoration: none !important; border: 0 !important; border-right: var(--cizgi) !important; background: transparent !important; box-shadow: none !important; }
+.folio-nav a::after { display: none !important; }
+.folio-nav a:hover, .tech-nav a:hover, .admin-nav .tab-btn:hover,
+.folio-nav a[aria-current="page"], .tech-nav a[aria-current="page"], .admin-nav .tab-btn[aria-selected="true"] { background: var(--ink) !important; color: var(--bg) !important; }
+
+/* Düğmeler, alanlar, süzgeçler */
+.btn, button.btn, a.btn, button, .tab-btn, .tech-clear-btn, .tech-filter, .search-chip, .filter-chip, .pill, .seg button, .stats-filters button {
+  font: 700 1rem var(--font-body) !important; color: var(--ink) !important; background: var(--paper) !important;
+  border: var(--cizgi) !important; box-shadow: var(--sh1) !important; text-decoration: none !important;
+}
+.btn:hover, button:hover, a.btn:hover, .pill:hover { background: var(--zine-sari) !important; color: #000 !important; transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink) !important; }
+.btn:active, button:active { transform: translate(2px, 2px); box-shadow: none !important; }
+.btn.pri, button.btn.pri, .btn.primary, .pill[aria-pressed="true"], .seg button[aria-pressed="true"], .stats-filters button[aria-pressed="true"], .tech-filter[aria-pressed="true"] { background: var(--acc) !important; color: var(--accink) !important; }
+input, select, textarea, .tools input, .tools select, .f input, .f select, .f textarea { font: 400 1rem var(--font-body) !important; color: var(--ink) !important; background: var(--paper) !important; border: var(--cizgi) !important; box-shadow: none !important; }
+input:focus, select:focus, textarea:focus { background: #fff !important; color: #000 !important; outline: 4px solid var(--acc) !important; }
+
+/* Kartlar ve paneller */
+.card.cx, body.home a.tile, a.home-tool-card, .tech-hub-card, a.soonc, a.rc, .tech-article, .tech-admin-item,
+.search-panel, .search-results, .people-search-panel, .people-directory, .stats-panel, .annual-chart-panel, .annual-best-panel, .metric-card, .profile-result,
+.gw-wheel-panel, .gw-countdown-card, .gw-participants-card, .gw-empty, .gw-history-section, .admin-page .panel, .admin-page section.panel, .admin-page .tab-pane > section {
+  background: var(--paper) !important; color: var(--ink) !important; border: var(--cizgi) !important; box-shadow: var(--sh2) !important; background-image: none !important; filter: none !important;
+}
+.card.cx:hover, body.home a.tile:hover, a.home-tool-card:hover, .tech-hub-card:hover, a.soonc:hover, a.rc:hover, .tech-article:hover { background: var(--zine-sari) !important; color: #000 !important; transform: none !important; }
+.card.cx:hover *, body.home a.tile:hover *, a.home-tool-card:hover *, .tech-hub-card:hover * { color: #000 !important; }
+body.home a.tile:nth-child(2n), .grid > .card.cx:nth-child(4n+2) { transform: rotate(-.6deg); }
+body.home a.tile:nth-child(3n), .grid > .card.cx:nth-child(4n+3) { transform: rotate(.5deg); }
+.cx-media { border-bottom: var(--cizgi) !important; }
+.cx-ring, .cx-ico, .cx-st { background: var(--zine-sari) !important; color: #000 !important; border: var(--cizgi) !important; box-shadow: none !important; font-family: var(--font-display) !important; transform: rotate(4deg); }
+.cx-chips span, .cx-facts span { border: 2px solid var(--line) !important; background: transparent !important; color: var(--ink) !important; }
+.cx-foot .more, .cx-share-btn { border: 2px solid var(--line) !important; }
+.tbl, .tbl th, .tbl td { border: 2px solid var(--line) !important; }
+.tbl th { background: var(--ink) !important; color: var(--bg) !important; font-family: var(--font-display); font-weight: 400; }
+.tbl tbody tr:hover { background: var(--zine-sari) !important; color: #000 !important; }
+footer.foot, .people-footer { border-top: var(--cizgi) !important; background: transparent !important; }
+
+/* Bölüm başlıkları: etiketsiz, düz */
+.home-section-head h2, .tech-hub-head h2, .section-title-row h2, .search-results-heading h2, .panel-heading h2, .panel-heading h3 { font-size: clamp(1.8rem, 5vw, 3rem) !important; }
+.home-section-head, .tech-hub-head, .section-title-row, .search-results-heading { border-bottom: var(--cizgi) !important; padding-bottom: .5rem; }
+.home-eyebrow, .home-section-kicker, .tech-eyebrow, .people-eyebrow, .stats-eyebrow, .search-eyebrow, .yf-kicker, .home-tool-label, .tech-hub-label { display: none !important; }
+.home-tool-icon, .tech-hub-icon, .tech-hub-arrow, .metric-icon, .ticon, .yf-head-mark, .gw-brand-mark { display: none !important; }
+body.home .hero h2#tagline, .search-hero h1, .stats-hero h1, .people-hero h1, .tech-hero h1 { font-size: clamp(2.5rem, 9vw, 6.5rem) !important; }
+.stats > * { border: var(--cizgi) !important; background: var(--paper) !important; box-shadow: var(--sh1) !important; }
+.stats b, .stats strong, .metric-line strong { font-family: var(--font-display) !important; font-weight: 400 !important; }
+
+/* Açılış ekranı, maskot ve asistan: kaldırıldı */
+.site-intro-loader, #siteIntroLoader { display: none !important; }
+html.intro-loader-active body { overflow: auto !important; }
+[class*="assistant-2b"], [id*="assistant-2b"], [class*="a2b-"], [id*="a2b-"] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transform: none !important; } }
