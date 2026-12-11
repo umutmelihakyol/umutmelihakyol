@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filmler – Günlüğüm</title>
+<meta name="description" content="Oynadığım ve izlediğim her şeyin kişisel kaydı.">
+<link rel="icon" href="/assets/icons/favicon.png">
+<meta name="theme-color" content="#e6e6e3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-sayfa="film">
+<header class="ust">
+  <a class="marka" href="/">Günlüğüm</a>
+  <nav aria-label="Bölümler">
+    <a href="/oyun/">Oyunlar</a>
+    <a href="/film/" aria-current="page">Filmler</a>
+    <a href="/dizi/">Diziler</a>
+    <a href="/anime/">Animeler</a>
+  </nav>
+</header>
+<main>
+<section class="liste-ust">
+  <h1>Filmler</h1>
+  <p id="ozet"></p>
+</section>
+<form class="suzgec" role="search" onsubmit="return false">
+  <label>Ara<input type="search" id="q" placeholder="Başlık yaz" autocomplete="off"></label>
+  <label>Durum<select id="durum"><option value="">Hepsi</option></select></label>
+  <label>Sıra<select id="sira"><option value="yeni">En yeni</option><option value="puan">Puana göre</option><option value="ad">Alfabetik</option></select></label>
+</form>
+<ul class="izgara" id="liste"></ul>
+<p class="bos" id="bos" hidden>Bu filtreyle eşleşen kayıt yok. Aramayı kısalt ya da durumu “Hepsi” yap.</p>
+</main>
+<footer class="alt"><p>Umut Melih Akyol. Puanlar ve notlar tamamen kişisel.</p></footer>
+<script src="/scripts/app.js" defer></script>
+</body>
+</html>
