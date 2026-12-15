@@ -1,49 +1,5 @@
 {
   "schemaVersion": 1,
   "updatedAt": null,
-  "items": [
-    {
-      "id": "movies-avenger-mxp6hsm7",
-      "type": "movies",
-      "title": "Avenger",
-      "originalTitle": "",
-      "releaseDate": "",
-      "poster": "",
-      "backdrop": "",
-      "trailer": "",
-      "genres": [],
-      "platforms": [],
-      "runtime": null,
-      "episodes": null,
-      "seasonCount": null,
-      "developer": [],
-      "publisher": [],
-      "director": "",
-      "cast": [],
-      "description": "",
-      "source": {
-        "provider": "manual",
-        "id": ""
-      },
-      "ratings": {},
-      "manualFields": [
-        "title",
-        "originalTitle",
-        "releaseDate",
-        "poster",
-        "backdrop",
-        "trailer",
-        "genres",
-        "platforms",
-        "runtime",
-        "episodes",
-        "seasonCount",
-        "developer",
-        "publisher",
-        "director",
-        "cast",
-        "description"
-      ]
-    }
-  ]
+  "items": []
 }
