@@ -3,13 +3,47 @@ import{getStore,getLibrary,getEntry,updateEntry,removeEntry,recent,profile,creat
 import{card,cards,statusOptions}from"./core/render.js";
 import{ $, $$,esc,title,poster,year,LABELS,TYPES,toast,download }from"./core/utils.js";
 const page=document.body.dataset.page;
+function safeSiteHref(value){
+ const href=String(value||"").trim();
+ if(!href||/^(javascript|data|vbscript):/i.test(href)||href.startsWith("//"))return "#";
+ return href;
+}
 function shell(){
- let theme="dark";try{theme=localStorage.getItem("kayit-defteri-theme")||"dark"}catch{}document.documentElement.dataset.theme=theme;
- $$("[data-theme-toggle]").forEach(b=>b.addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;try{localStorage.setItem("kayit-defteri-theme",theme)}catch{}}));
- const menu=$("[data-menu-toggle]"),nav=$("[data-site-nav]");if(menu&&nav)menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));nav.classList.toggle("is-open",open);});
- $$("[data-year]").forEach(n=>n.textContent=new Date().getFullYear());
+ let theme="dark",savedTheme="";
+ try{savedTheme=localStorage.getItem("kayit-defteri-theme")||"";theme=savedTheme||"dark"}catch{}
+ document.documentElement.dataset.theme=theme;
+ $("[data-theme-toggle]").forEach(b=>b.addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;try{localStorage.setItem("kayit-defteri-theme",theme)}catch{}}));
+ const menu=$("[data-menu-toggle]"),nav=$("[data-site-nav]");
+ if(menu&&nav)menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));nav.classList.toggle("is-open",open);});
+ $("[data-year]").forEach(n=>n.textContent=new Date().getFullYear());
  if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
- fetch("data/settings.json").then(r=>r.json()).then(s=>{if(s.accent)document.documentElement.style.setProperty("--accent",s.accent);if(s.siteName){$$(".brand-name").forEach(n=>{n.innerHTML=esc(s.siteName).replace(" ","<span>")+"</span>";});document.title=document.title.replace("Kayıt Defteri",s.siteName);}}).catch(()=>{});
+ fetch("data/settings.json").then(r=>r.json()).then(s=>{
+  if(s.accent)document.documentElement.style.setProperty("--accent",s.accent);
+  if(!savedTheme&&["dark","light"].includes(s.defaultTheme)){theme=s.defaultTheme;document.documentElement.dataset.theme=theme;}
+  if(s.siteName){
+   $(".brand-name").forEach(n=>{n.textContent=s.siteName;});
+   document.title=document.title.replace("Kayıt Defteri",s.siteName);
+  }
+  if(Array.isArray(s.navigation)&&nav){
+   nav.innerHTML=s.navigation.filter(item=>item.visible!==false&&item.label&&item.href).map(item=>{
+    const href=safeSiteHref(item.href),external=/^https?:\/\//i.test(href);
+    return '<a href="'+esc(href)+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(item.label)+'</a>';
+   }).join("");
+  }
+  if(s.footerText)$(".site-footer .footer-main p").forEach(n=>n.textContent=s.footerText);
+  const hero=s.homeHero||{};
+  const eyebrow=$(".hero .eyebrow"),heading=$(".hero h1"),description=$(".hero-lede"),button=$(".hero-actions .button-primary"),note=$(".hero-note");
+  if(eyebrow&&hero.eyebrow)eyebrow.innerHTML='<span class="eyebrow-line"></span> '+esc(hero.eyebrow);
+  if(heading&&(hero.titleLine1||hero.titleLine2||hero.emphasis)){
+   heading.innerHTML=esc(hero.titleLine1||"")+"<br>"+esc(hero.titleLine2||"")+" <em>"+esc(hero.emphasis||"")+"</em> "+esc(hero.suffix||"");
+  }
+  if(description&&hero.description)description.textContent=hero.description;
+  if(button){
+   if(hero.buttonLabel)button.firstChild.textContent=hero.buttonLabel+" ";
+   if(hero.buttonHref)button.href=safeSiteHref(hero.buttonHref);
+  }
+  if(note&&hero.note)note.textContent=hero.note;
+ }).catch(()=>{});
 }
 async function home(){
  const data=await all(),root=$("[data-home-sections]"),config=await fetch("data/homepage.json").then(r=>r.json()).catch(()=>({sections:[]}));
