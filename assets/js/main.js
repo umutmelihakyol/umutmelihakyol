@@ -74,7 +74,13 @@ async function searchPage(){
 async function detail(){
  const params=new URLSearchParams(location.search),type=params.get("type"),id=params.get("id"),root=$("[data-detail]");
  if(!TYPES.includes(type)||!id){root.innerHTML='<div class="empty-box"><h3>İçerik bağlantısı geçersiz.</h3><a href="explore.html">Keşfe dön</a></div>';return;}
- const item=await find(type,id);
+ let item=await find(type,id);
+ if(!item){
+  try{
+   const response=await fetch("https://raw.githubusercontent.com/umutmelihakyol/umutmelihakyol/main/data/"+type+".json?refresh="+Date.now());
+   if(response.ok){const catalog=await response.json();item=(catalog.items||[]).find(record=>record.id===id)||null;}
+  }catch{}
+ }
  if(!item){root.innerHTML='<div class="empty-box"><h3>İçerik bulunamadı.</h3><a href="explore.html">Keşfe dön</a></div>';return;}
  recent(type,item);
  const entry=getEntry(type,id),img=poster(item);
