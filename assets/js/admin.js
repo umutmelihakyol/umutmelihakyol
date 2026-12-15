@@ -591,7 +591,7 @@ function anilistRecord(media) {
   season:media.season && media.seasonYear ? media.season+" "+media.seasonYear : "",
   format:media.format || "",contentStatus:media.status || "",
   countryOfOrigin:media.countryOfOrigin || "",sourceMaterial:media.source || "",
-  trailer,officialWebsite:media.siteUrl || "",
+  trailer,sourceUrl:media.siteUrl || "",
   relations:(media.relations?.edges || []).map(edge=>({relation:edge.relationType,title:edge.node?.title?.userPreferred || ""})).filter(edge=>edge.title),
   source:{provider:"anilist",id:String(media.id)},
   ratings:{anilist:media.averageScore==null?null:media.averageScore/10},
@@ -609,7 +609,8 @@ async function searchAniList() {
   ' startDate { year month day } endDate { year month day } episodes duration season seasonYear countryOfOrigin source '+
   ' genres averageScore meanScore popularity tags { name rank isMediaSpoiler } '+
   ' studios { nodes { name isAnimationStudio } } '+
-  ' staff(sort:[RELEVANCE],perPage:15) { edges { role node { name { full native } siteUrl } } } '+
+  ' staff(perPage:15) { edges { role node { name { full native } siteUrl } } } '+
+  ' characters(perPage:20) { edges { node { name { full } } voiceActors(language:JAPANESE) { name { full } } } } '+
   ' relations { edges { relationType node { id title { userPreferred } } } } trailer { id site } siteUrl '+
   ' } } }';
  try {
