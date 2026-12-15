@@ -279,10 +279,10 @@ h1 em, h2 em { color: var(--accent); font-family: Georgia, "Times New Roman", se
 @media(max-width:640px){.media-grid,.media-grid-home{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;}.catalog-controls,.search-tools{grid-template-columns:1fr 1fr;}.catalog-controls .search-field,.search-tools .field:first-child{grid-column:1/-1;}.catalog-controls .field:last-child{grid-column:auto;}.page-heading{padding:50px 0 30px;}.page-heading h1{font-size:56px;}.detail-hero{grid-template-columns:108px 1fr;gap:18px;margin:22px 0 35px;padding:18px;}.detail-info h1{font-size:33px;}.detail-info .eyebrow{font-size:8px;}.detail-description{font-size:11px;}.detail-facts{gap:7px;font-size:9px;}.detail-facts span+span::before{margin-right:7px;}.tracking-panel,.panel{padding:18px;}.tracking-heading{align-items:flex-start;flex-direction:column;}.tracking-grid,.form-grid,.profile-layout,.collection-form,.collection-grid,.import-grid{grid-template-columns:1fr;}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.stat-card{min-height:98px;padding:13px;}.stat-card strong{font-size:28px;}.collection-add{align-items:stretch;flex-direction:column;}.calendar-line{grid-template-columns:90px 1fr;}.connection-row{grid-template-columns:1fr 1fr;}.connection-row .field{grid-column:1/-1;}.admin-heading{align-items:flex-start;flex-direction:column;padding:40px 0 20px;}.admin-tabs{gap:0;}.admin-tabs button{padding:10px 9px;font-size:9px;}.admin-nav-wrap{grid-template-columns:1fr auto;}.admin-title{display:none;}.utility-links{gap:13px;}}
 
 
-/* Yönetim giriş ekranı ve kompakt, görünür arama araçları */
-[hidden] { display: none !important; }
+/* Yönetim paneli giriş ekranı */
+[hidden] { display:none !important; }
 .admin-login { display:grid; place-items:center; min-height:calc(100vh - 260px); padding:48px 0; }
-.admin-login-card { width:min(100%, 460px); padding:34px; border:1px solid var(--line); background:var(--surface); }
+.admin-login-card { width:min(100%,460px); padding:34px; border:1px solid var(--line); background:var(--surface); }
 .admin-login-card h1 { margin:14px 0 10px; font-family:Georgia,serif; font-size:clamp(38px,5vw,52px); font-weight:400; letter-spacing:-.07em; line-height:1.05; }
 .admin-login-card > p:not(.eyebrow) { color:var(--muted); font-size:12px; line-height:1.75; }
 .admin-login-card .field { margin-top:22px; gap:6px; }
@@ -292,72 +292,145 @@ h1 em, h2 em { color: var(--accent); font-family: Georgia, "Times New Roman", se
 .admin-login-card > small { display:block; margin-top:15px; color:var(--quiet); font-size:9px; line-height:1.7; }
 .admin-lock-button { min-height:34px; padding-inline:11px; font-size:10px; }
 
-/* Category pages: one compact horizontal toolbar instead of tall stacked fields. */
-.catalog-controls {
- display:grid;
- grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;
- align-items:end;
- gap:10px;
- padding:12px 14px;
- margin-bottom:15px;
+/* Restore the original open layout, keeping every filter on one horizontal line. */
+.catalog-page > form.catalog-controls[data-catalog-controls] {
+ display:flex !important;
+ flex-flow:row nowrap !important;
+ align-items:flex-end;
+ gap:14px;
+ width:100%;
+ max-width:100%;
+ padding:20px 0;
+ margin:0 0 20px;
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ background:transparent;
+ overflow-x:auto;
+ scrollbar-width:thin;
+}
+.catalog-page > form.catalog-controls[data-catalog-controls] > .field {
+ display:flex;
+ flex:1 1 0;
+ flex-direction:column;
+ min-width:130px;
+ gap:6px;
+}
+.catalog-page > form.catalog-controls[data-catalog-controls] > .search-field {
+ flex:2.2 1 280px;
+ min-width:220px;
+}
+.catalog-page > form.catalog-controls[data-catalog-controls] > .field input,
+.catalog-page > form.catalog-controls[data-catalog-controls] > .field select {
+ width:100%;
+ min-height:43px;
+ padding:9px 12px;
  border:1px solid var(--line);
+ border-radius:0;
  background:var(--surface);
+ color:var(--text);
+ font:inherit;
+ font-size:12px;
 }
-.catalog-controls .field,.search-tools .field { gap:4px; }
-.catalog-controls .field > span,.search-tools .field > span { font-size:9px; letter-spacing:.04em; }
-.catalog-controls .field input,.catalog-controls .field select,.search-tools .field input,.search-tools .field select {
- min-height:38px;
- padding:7px 9px;
- font-size:11px;
+.catalog-page > form.catalog-controls[data-catalog-controls] > .field > span {
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:.06em;
 }
-.catalog-search-button {
- min-height:38px;
- display:inline-flex;
- align-items:center;
- justify-content:center;
- gap:7px;
- padding:0 14px;
- border:1px solid var(--accent);
+.catalog-page > form.catalog-controls[data-catalog-controls] > .catalog-search-button {
+ flex:0 0 86px;
+ min-height:43px;
+ align-self:flex-end;
+ margin:0;
+ padding:0 12px;
+ border:0;
  background:var(--accent);
  color:var(--accent-ink);
  font:inherit;
- font-size:11px;
+ font-size:12px;
  font-weight:650;
  white-space:nowrap;
  cursor:pointer;
- transition:filter .2s,transform .2s;
 }
-.catalog-search-button:hover { filter:brightness(1.08); transform:translateY(-1px); }
-.catalog-search-button span { font-size:16px; line-height:1; }
+.catalog-page > form.catalog-controls[data-catalog-controls] > .catalog-search-button:hover {
+ filter:brightness(1.06);
+ transform:translateY(-1px);
+}
 
-/* Search and Explore pages use the same compact control language. */
-.search-tools {
- display:grid;
- grid-template-columns:minmax(0,2fr) minmax(160px,1fr) auto;
- align-items:end;
- gap:10px;
- padding:12px 14px;
- margin-bottom:16px;
+/* The global search page follows the same quiet, horizontal treatment. */
+.generic-page > form.search-tools[data-global-search] {
+ display:flex !important;
+ flex-flow:row nowrap !important;
+ align-items:flex-end;
+ gap:14px;
+ width:100%;
+ max-width:100%;
+ padding:20px 0;
+ margin:0 0 20px;
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ background:transparent;
+ overflow-x:auto;
+ scrollbar-width:thin;
+}
+.generic-page > form.search-tools[data-global-search] > .field {
+ display:flex;
+ flex:1 1 0;
+ flex-direction:column;
+ min-width:160px;
+ gap:6px;
+}
+.generic-page > form.search-tools[data-global-search] > .field:first-child {
+ flex:2.2 1 300px;
+ min-width:240px;
+}
+.generic-page > form.search-tools[data-global-search] > .field input,
+.generic-page > form.search-tools[data-global-search] > .field select {
+ width:100%;
+ min-height:43px;
+ padding:9px 12px;
  border:1px solid var(--line);
+ border-radius:0;
  background:var(--surface);
+ color:var(--text);
+ font:inherit;
+ font-size:12px;
+}
+.generic-page > form.search-tools[data-global-search] > .field > span {
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:.06em;
+}
+.generic-page > form.search-tools[data-global-search] > .catalog-search-button {
+ flex:0 0 86px;
+ min-height:43px;
+ align-self:flex-end;
+ margin:0;
+ padding:0 12px;
+ border:0;
+ background:var(--accent);
+ color:var(--accent-ink);
+ font:inherit;
+ font-size:12px;
+ font-weight:650;
+ white-space:nowrap;
+ cursor:pointer;
+}
+.generic-page > form.search-tools[data-global-search] > .catalog-search-button:hover {
+ filter:brightness(1.06);
+ transform:translateY(-1px);
 }
 
-@media (max-width:900px) {
- .catalog-controls { grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)) auto; gap:8px; padding:10px; }
- .search-tools { grid-template-columns:minmax(0,1.7fr) minmax(130px,1fr) auto; gap:8px; padding:10px; }
-}
-@media (max-width:640px) {
- .catalog-controls { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:12px; }
- .catalog-controls .search-field { grid-column:1/-1; }
- .catalog-controls .catalog-search-button { width:100%; }
- .search-tools { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:12px; }
- .search-tools .field:first-child { grid-column:1/-1; }
- .search-tools .catalog-search-button { justify-self:end; min-width:110px; }
+/* Narrow screens may scroll the filter strip horizontally instead of stacking it. */
+@media (max-width:760px) {
+ .catalog-page > form.catalog-controls[data-catalog-controls],
+ .generic-page > form.search-tools[data-global-search] {
+  gap:9px;
+  padding:14px 0;
+ }
+ .catalog-page > form.catalog-controls[data-catalog-controls] > .field { min-width:125px; }
+ .catalog-page > form.catalog-controls[data-catalog-controls] > .search-field { min-width:205px; }
+ .generic-page > form.search-tools[data-global-search] > .field { min-width:145px; }
+ .generic-page > form.search-tools[data-global-search] > .field:first-child { min-width:210px; }
  .admin-login { min-height:calc(100vh - 190px); padding:34px 0; }
  .admin-login-card { padding:24px 20px; }
-}
-@media (max-width:380px) {
- .catalog-controls,.search-tools { grid-template-columns:1fr; }
- .catalog-controls .search-field,.search-tools .field:first-child { grid-column:auto; }
- .search-tools .catalog-search-button { width:100%; }
 }
