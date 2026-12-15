@@ -628,7 +628,7 @@ async function runIGDBImport(event) {
   }
   await sleep(1800);
   await loadAllData();
-  renderIGDBStatus("success","Oyun kataloğa eklendi","“"+query+"” için IGDB aktarımı tamamlandı. Katalog kayıtları yenilendi.",igdbRunUrl);
+  renderIGDBStatus("success","IGDB aktarımı tamamlandı","“"+query+"” için iş akışı başarıyla bitti. Katalog yenilendi; aynı kayıt daha önce varsa ikinci kez eklenmedi.",igdbRunUrl);
   adminToast("IGDB oyun aktarımı tamamlandı.","success");
  } catch(error) {
   renderIGDBStatus("error","Aktarım başlatılamadı",error.message);
@@ -647,6 +647,10 @@ async function saveRawJSON() {
   adminToast(path+" kaydedildi.","success");
   await loadAllData();
  } catch(error) { adminToast(error.message,"error"); }
+}
+async function renderJsonSelectionIfActive() {
+ const panel = $("[data-panel=\"data\"]");
+ if (panel?.classList.contains("is-active") && token) await loadRawJSON();
 }
 async function loadRawJSON() {
  const path = $("[data-json-file]").value;
