@@ -24,13 +24,13 @@ Site GitHub Pages üzerinden derlemesiz olarak yayınlanır. Yerel geliştirme i
 
 ### Admin paneli
 
-1. [Yönetim panelini](https://umutmelihakyol.github.io/umutmelihakyol/admin/) aç.
+1. [Yönetim panelini](https://umutmelihakyol.github.io/umutmelihakyol/admin/) aç ve bu değişiklikle birlikte verilen yönetim parolasını gir.
 2. GitHub'da bu depoya özel bir *fine-grained personal access token* oluştur.
 3. Yalnızca `umutmelihakyol/umutmelihakyol` deposunu seç; `Contents: Read and write` izni ver.
 4. Tokenı admin paneline yapıştırıp bağlan. Panel GitHub kullanıcı adını ve depoda yazma iznini doğrular.
 5. Token sayfa belleğinde tutulur; LocalStorage'a veya repoya kaydedilmez. Sayfayı kapatınca kaybolur. İşin bitince bağlantıyı kes.
 
-Admin paneli bir sunucu tarafı OAuth sistemi değildir. GitHub Pages backend çalıştırmadığı için tokenı tarayıcıdan tamamen gizlemek mümkün değildir. Sadece bu depoya sınırlandırılmış, kısa ömürlü token kullan ve başka kullanıcılarla paylaşma.
+Yönetim parolası ekranı PBKDF2 tabanlı istemci tarafı bir giriş kapısıdır; GitHub Pages statik olduğu için bu ekran tek başına gerçek sunucu taraflı kimlik doğrulama sayılmaz ve kaynak kodu inceleyebilen biri tarafından aşılabilir. Gerçek erişim kontrolü için Cloudflare Access gibi bir edge-auth katmanı gerekir. Admin paneli ayrıca sunucu taraflı OAuth kullanmaz; GitHub Pages backend çalıştırmadığı için tokenı tarayıcıdan tamamen gizlemek mümkün değildir. Sadece bu depoya sınırlandırılmış, kısa ömürlü token kullan ve başka kullanıcılarla paylaşma.
 
 ### API aktarımı
 
