@@ -81,7 +81,7 @@ async function detail(){
  document.title=title(item)+" — Kayıt Defteri";
  const asList=value=>{
   if(value==null)return "";
-  if(Array.isArray(value))return value.map(v=>typeof v==="string"?v:v?.name||v?.full||"").filter(Boolean).join(" · ");
+  if(Array.isArray(value))return value.map(v=>typeof v==="string"?v:v?.name?(v.voiceActors?.length?v.name+" (Seslendiren: "+v.voiceActors.join(", ")+")":v.character?v.name+" — "+v.character:v.name):v?.full||"").filter(Boolean).join(" · ");
   return String(value);
  };
  const metadata=[
@@ -95,8 +95,10 @@ async function detail(){
   ["Bölüm sayısı",item.episodes],["Bölüm süresi",item.runtime?item.runtime+" dakika":""],["Yayın ağı",item.networks]
  ].map(([label,value])=>[label,asList(value)]).filter(([,value])=>value);
  const sourceName={igdb:"IGDB",tmdb:"TMDB",anilist:"AniList"}[item.source?.provider]||"Katalog";
+ let trackingDatesTouched=false;
  const automaticStatus=()=>{
   const started=$("[data-start]",root)?.value||"",completed=$("[data-end]",root)?.value||"";
+  if(!trackingDatesTouched&&!started&&!completed&&entry.status)return entry.status;
   if(type==="games")return completed?"Tamamladım":started?"Oynuyorum":"Oynamak istiyorum";
   if(type==="movies")return completed?"İzledim":started?"İzliyorum":"İzlemek istiyorum";
   return completed?"Tamamladım":started?"İzliyorum":"İzlemek istiyorum";
@@ -123,7 +125,7 @@ async function detail(){
     facts+chips+
     '<p class="detail-description">'+esc(item.description||"Bu içerik için kaynak açıklaması bulunamadı.")+'</p>'+
     ratings+
-    '<div class="detail-source-line">Bilgiler otomatik alındı · '+esc(sourceName)+(item.officialWebsite?' · <a href="'+esc(item.officialWebsite)+'" target="_blank" rel="noopener noreferrer">Resmî site ↗</a>':"")+'</div>'+
+    '<div class="detail-source-line">Bilgiler otomatik alındı · '+esc(sourceName)+(item.officialWebsite?' · <a href="'+esc(item.officialWebsite)+'" target="_blank" rel="noopener noreferrer">Resmî site ↗</a>':"")+(item.sourceUrl?' · <a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Kaynak sayfası ↗</a>':"")+'</div>'+
    '</div></section>'+metaHtml+
   '<section class="tracking-panel tracking-panel-simple">'+
    '<div class="tracking-heading"><div><p class="eyebrow">SANA KALAN TEK KISIM</p><h2>Kişisel takip.</h2><p class="tracking-subtitle">İçerik bilgileri otomatik geldi. Yalnızca tarihlerini ve kendi puanını gir.</p></div>'+
@@ -137,7 +139,7 @@ async function detail(){
    '<p class="tracking-auto-note">Durum, başlangıç ve bitirme tarihine göre otomatik güncellenir. Tarihler boş bırakılırsa kayıt yalnızca katalogda kalır.</p>'+
   '</section>';
  const refreshStatus=()=>{$("[data-auto-status]",root).textContent=statusMarkup(automaticStatus());};
- ["[data-start]","[data-end]"].forEach(selector=>$(selector,root).addEventListener("input",refreshStatus));
+ ["[data-start]","[data-end]"].forEach(selector=>$(selector,root).addEventListener("input",()=>{trackingDatesTouched=true;refreshStatus();}));
  refreshStatus();
  $("[data-save]",root).addEventListener("click",()=>{
   const startedAt=$("[data-start]",root).value,completedAt=$("[data-end]",root).value,ratingValue=$("[data-rating]",root).value;
