@@ -112,7 +112,7 @@ async function detail(){
  const chips='<div class="chip-row">'+(item.genres||[]).map(genre=>'<span class="chip">'+esc(genre)+'</span>').join("")+'</div>';
  const ratings='<div class="rating-row">'+Object.entries(item.ratings||{}).filter(([,value])=>value!=null).map(([key,value])=>'<span><b>'+esc(value)+'</b><small>'+esc(key.toUpperCase())+'</small></span>').join("")+'</div>';
  const cover=img?'<img src="'+esc(img)+'" alt="'+esc(title(item))+' posteri">':'<div class="poster-placeholder poster-'+type+'"><span>'+esc(title(item).slice(0,1))+'</span></div>';
- const backdropStyle=item.backdrop?'style="--detail-backdrop:url(\\''+esc(item.backdrop)+'\\')"':"";
+ const backdropStyle=item.backdrop?'style="--detail-backdrop:url('+esc(item.backdrop)+')"' : "";
  const metaHtml=metadata.length?'<section class="detail-metadata"><div class="detail-metadata-heading"><p class="eyebrow">KAYNAK BİLGİLERİ</p><span>API VERİSİ</span></div><div class="detail-meta-grid">'+metadata.map(([label,value])=>'<div class="detail-meta-item"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join("")+'</div></section>':"";
  root.innerHTML=
   '<section class="detail-hero" '+backdropStyle+'>'+
