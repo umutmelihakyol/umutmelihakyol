@@ -1,27 +1,241 @@
-<!doctype html><html lang="tr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11120f"><title>Yönetim Paneli — Kayıt Defteri</title><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../assets/icons/mark.svg"><link rel="stylesheet" href="../assets/css/site.css?v=20261215-5"><script>if(location.protocol==="http:"&&location.hostname!=="localhost"){location.replace("https://"+location.host+location.pathname+location.search+location.hash);}</script><script type="module" src="../assets/js/admin.js?v=20261215-3"></script></head>
-<body data-page="admin"><a class="skip-link" href="#main">İçeriğe geç</a><header class="site-header"><div class="nav-wrap admin-nav-wrap"><a class="brand" href="../index.html"><span class="brand-mark">K.</span><span class="brand-name">kayıt<span>defteri</span></span></a><span class="admin-title">YÖNETİM PANELİ</span><div class="nav-tools"><a href="../index.html">Siteye dön ↗</a><button class="button button-quiet admin-lock-button" data-admin-lock type="button" hidden>Paneli kilitle</button><button class="theme-toggle" data-theme-toggle aria-label="Tema">◐</button></div></div></header>
-<main id="main" class="page-shell generic-page admin-page"><section class="admin-login" data-admin-login aria-labelledby="admin-login-title">
-<form class="admin-login-card" data-admin-login-form>
-<p class="eyebrow">KAYIT DEFTERİ / YÖNETİCİ</p>
-<h1 id="admin-login-title">Yönetim paneline <em>giriş.</em></h1>
-<p>Devam etmek için yönetim parolasını gir.</p>
-<label class="field"><span>Yönetim parolası</span><input type="password" data-admin-password autocomplete="current-password" autocapitalize="off" spellcheck="false" required></label>
-<button class="button button-primary" data-admin-unlock type="submit">Panele giriş yap <span>→</span></button>
-<p class="admin-login-message" data-admin-login-message role="status" aria-live="polite">Oturum açıldığında GitHub tokenı ayrıca istenecek.</p>
-<small>Bu ekran istemci tarafında çalışır. GitHub Pages üzerinde tek başına sunucu taraflı erişim kontrolü sağlamaz.</small>
-</form>
-</section><div class="admin-workspace" data-admin-workspace hidden>
-<div class="admin-heading"><div><p class="eyebrow">KONTROL MERKEZİ / GITHUB JSON</p><h1>Arşivini <em>yönet.</em></h1><p>İçerik kayıtlarını ve site ayarlarını düzenle.</p></div><span class="connection-badge" data-connection-state>GitHub bağlantısı yok</span></div>
-<section class="security-panel"><div class="panel-heading"><h2>GitHub bağlantısı</h2><span class="security-lock">YALNIZCA BU OTURUM</span></div><p>GitHub Pages sunucu taraflı OAuth sağlayamaz. Depoya yazmak için yalnızca bu sayfanın belleğinde tutulan, bu depoda Contents: Read and write izni olan fine-grained token kullanılır. Token LocalStorage'a veya dosyalara kaydedilmez; sayfayı kapatınca unutulur. Yalnızca bu depoya erişen token oluştur.</p><div class="connection-row"><label class="field"><span>Fine-grained GitHub token</span><input type="password" autocomplete="off" data-github-token placeholder="github_pat_…"></label><button class="button button-primary" data-connect type="button">Bağlan</button><button class="button button-quiet" data-disconnect type="button" disabled>Bağlantıyı kes</button></div><small data-connection-message class="muted"></small></section>
-<div class="admin-tabs"><button class="is-active" data-tab="content">İçerikler</button><button data-tab="import">API aktarımı</button><button data-tab="homepage">Ana sayfa</button><button data-tab="settings">Ayarlar</button><button data-tab="files">JSON dosyaları</button></div>
-<section class="admin-section is-active" data-panel="content"><div class="section-top"><h2>İçerik kayıtları</h2><button class="button button-secondary" data-refresh-catalog type="button">Yenile ↻</button></div>
-<form class="panel admin-content-form" data-content-form><input type="hidden" name="id"><input type="hidden" name="externalProvider" value="manual"><div class="form-grid">
-<label class="field"><span>Kategori</span><select name="type"><option value="games">Oyun</option><option value="movies">Film</option><option value="series">Dizi</option><option value="anime">Anime</option></select></label><label class="field"><span>İçerik adı</span><input name="title" required></label><label class="field"><span>Orijinal adı</span><input name="originalTitle"></label><label class="field"><span>Çıkış tarihi</span><input name="releaseDate" type="date"></label><label class="field"><span>Poster URL</span><input name="poster" type="url"></label><label class="field"><span>Arka plan URL</span><input name="backdrop" type="url"></label><label class="field"><span>Türler</span><input name="genres" placeholder="RPG, Aksiyon"></label><label class="field"><span>Platformlar</span><input name="platforms" placeholder="PC, PlayStation 5"></label><label class="field"><span>Fragman URL</span><input name="trailer" type="url"></label><label class="field"><span>Süre (dk)</span><input name="runtime" type="number" min="0"></label><label class="field"><span>Bölüm sayısı</span><input name="episodes" type="number" min="0"></label><label class="field"><span>Stüdyo / Geliştirici</span><input name="studio"></label><label class="field"><span>Yayıncı / Yönetmen</span><input name="publisher"></label><label class="field"><span>Metacritic</span><input name="metacritic" type="number" min="0" max="100"></label><label class="field"><span>Dış kaynak puanı</span><input name="externalRating" type="number" min="0" max="100" step=".1"></label><label class="field"><span>Dış kaynak ID</span><input name="externalId"></label></div><label class="field"><span>Açıklama</span><textarea name="description" rows="5"></textarea></label><div class="button-row"><button class="button button-primary" type="submit" data-content-save>İçeriği kaydet</button><button class="button button-quiet" type="button" data-form-reset>Temizle</button></div><p data-form-message class="muted">Kaydetmeden önce güncel JSON GitHub'dan okunur.</p></form>
-<div class="catalog-toolbar"><span>KATALOG</span><span data-admin-count>0 kayıt</span></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>İçerik</th><th>Kategori</th><th>Yıl</th><th>İşlemler</th></tr></thead><tbody data-admin-rows><tr><td colspan="4">GitHub bağlantısı bekleniyor.</td></tr></tbody></table></div></section>
-<section class="admin-section" data-panel="import"><div class="section-top"><h2>API içerik aktarımı</h2></div><div class="import-grid">
-<article class="panel"><div class="provider-title"><span class="provider-mark">A</span><div><h3>AniList</h3><small>Anime · GraphQL · Anahtar gerektirmez</small></div></div><label class="field"><span>Anime adı</span><input data-anilist-query type="search"></label><button class="button button-secondary" data-anilist-search type="button">AniList'te ara</button><div class="api-results" data-anilist-results></div></article>
-<article class="panel"><div class="provider-title"><span class="provider-mark">T</span><div><h3>TMDB</h3><small>Film ve dizi · Read Access Token</small></div></div><label class="field"><span>TMDB token</span><input data-tmdb-token type="password" autocomplete="off"></label><label class="field"><span>Tür</span><select data-tmdb-type><option value="movie">Film</option><option value="tv">Dizi</option></select></label><label class="field"><span>Arama</span><input data-tmdb-query type="search"></label><button class="button button-secondary" data-tmdb-search type="button">TMDB'de ara</button><div class="api-results" data-tmdb-results></div></article></div>
-<article class="panel igdb-panel"><div class="provider-title"><span class="provider-mark">I</span><div><h3>IGDB</h3><small>Oyun · Twitch OAuth</small></div></div><p>Gizli Twitch anahtarlarını tarayıcıya koyma. <code>TWITCH_CLIENT_ID</code> ve <code>TWITCH_CLIENT_SECRET</code> değerlerini GitHub Actions Secrets'a ekleyip oyunu Actions iş akışından aktar.</p><a class="button button-secondary" href="https://github.com/umutmelihakyol/umutmelihakyol/actions/workflows/import-igdb.yml" target="_blank" rel="noopener noreferrer">IGDB iş akışını aç ↗</a></article></section>
-<section class="admin-section" data-panel="homepage"><div class="section-top"><h2>Ana sayfa bölümleri</h2></div><label class="field"><span>homepage.json</span><textarea class="json-editor" rows="18" data-json-homepage spellcheck="false"></textarea></label><div class="button-row"><button class="button button-primary" data-save-homepage type="button">GitHub'a kaydet</button><button class="button button-quiet" data-load-homepage type="button">Yeniden yükle</button></div></section>
-<section class="admin-section" data-panel="settings"><div class="section-top"><h2>Site ayarları</h2></div><label class="field"><span>settings.json</span><textarea class="json-editor" rows="16" data-json-settings spellcheck="false"></textarea></label><div class="button-row"><button class="button button-primary" data-save-settings type="button">GitHub'a kaydet</button><button class="button button-quiet" data-load-settings type="button">Yeniden yükle</button></div></section>
-<section class="admin-section" data-panel="files"><div class="section-top"><h2>JSON dosyaları</h2></div><label class="field"><span>Dosya seç</span><select data-file-select><option>data/games.json</option><option>data/movies.json</option><option>data/series.json</option><option>data/anime.json</option><option>data/genres.json</option><option>data/homepage.json</option><option>data/settings.json</option></select></label><label class="field"><span>İçerik</span><textarea class="json-editor" rows="22" data-file-editor spellcheck="false"></textarea></label><div class="button-row"><button class="button button-secondary" data-read-file type="button">Oku</button><button class="button button-primary" data-save-file type="button">Kaydet</button><button class="button button-quiet" data-download-file type="button">İndir</button></div></section></div></main><footer class="site-footer"><div class="footer-main page-shell"><a class="brand footer-brand" href="../index.html"><span class="brand-mark">K.</span><span class="brand-name">kayıt<span>defteri</span></span></a><p>Yönetim işlemleri açık onayla yapılır.</p></div></footer></body></html>
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11120f">
+<title>Yönetim Merkezi — Kayıt Defteri</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icons/mark.svg">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261215-6">
+<link rel="stylesheet" href="../assets/css/admin.css?v=20261215-1">
+<script>
+if(location.protocol==="http:"&&location.hostname!=="localhost"){
+ location.replace("https://"+location.host+location.pathname+location.search+location.hash);
+}
+</script>
+<script type="module" src="../assets/js/admin.js?v=20261215-6"></script>
+</head>
+<body class="admin-body" data-page="admin">
+<a class="skip-link" href="#admin-main">İçeriğe geç</a>
+
+<header class="admin-topbar">
+ <a class="admin-brand" href="../index.html"><span class="brand-mark">K.</span><span>kayıt<span>defteri</span></span></a>
+ <div class="admin-topbar-center"><span class="admin-live-dot"></span> YÖNETİM MERKEZİ</div>
+ <div class="admin-topbar-actions">
+  <a class="admin-site-link" href="../index.html">Siteyi görüntüle <span>↗</span></a>
+  <button class="admin-lock" type="button" data-admin-lock hidden>Oturumu kilitle</button>
+  <button class="theme-toggle" data-theme-toggle aria-label="Temayı değiştir">◐</button>
+ </div>
+</header>
+
+<main id="admin-main" class="admin-root">
+ <section class="admin-login" data-admin-login aria-labelledby="admin-login-title">
+  <form class="admin-login-card" data-login-form>
+   <span class="admin-login-mark">K.</span>
+   <p class="admin-kicker">KAYIT DEFTERİ / ÖZEL ALAN</p>
+   <h1 id="admin-login-title">Tekrar <em>hoş geldin.</em></h1>
+   <p class="admin-login-copy">Yönetim merkezine devam etmek için parolanı gir.</p>
+   <label class="admin-field"><span>Yönetici parolası</span><input type="password" data-login-password autocomplete="current-password" required autofocus placeholder="Parolan"></label>
+   <button class="admin-primary-button" type="submit" data-login-submit>Yönetim merkezini aç <span>→</span></button>
+   <p class="admin-login-message" data-login-message role="status" aria-live="polite">Bu cihazdaki şifreli GitHub bağlantısı varsa otomatik açılır.</p>
+   <div class="admin-login-foot"><span>ŞİFRELİ YÖNETİM OTURUMU</span><span>HTTPS</span></div>
+  </form>
+ </section>
+
+ <div class="admin-app" data-admin-app hidden>
+  <aside class="admin-sidebar">
+   <div class="admin-sidebar-intro"><span class="admin-kicker">ÇALIŞMA ALANI</span><strong>Kontrol merkezi</strong></div>
+   <nav class="admin-navigation" aria-label="Yönetim bölümleri">
+    <button class="admin-nav-item is-active" data-view="overview"><span class="admin-nav-icon">⌂</span><span>Genel bakış</span></button>
+    <span class="admin-nav-label">İÇERİK</span>
+    <button class="admin-nav-item" data-view="catalog"><span class="admin-nav-icon">▤</span><span>Arşiv kayıtları</span><b data-nav-catalog-count>0</b></button>
+    <button class="admin-nav-item" data-view="igdb"><span class="admin-nav-icon">✳</span><span>Oyun ekle · IGDB</span></button>
+    <button class="admin-nav-item" data-view="other-apis"><span class="admin-nav-icon">↗</span><span>Diğer API kaynakları</span></button>
+    <span class="admin-nav-label">SİTE YÖNETİMİ</span>
+    <button class="admin-nav-item" data-view="homepage"><span class="admin-nav-icon">▦</span><span>Ana sayfa düzeni</span></button>
+    <button class="admin-nav-item" data-view="settings"><span class="admin-nav-icon">◈</span><span>Görünüm ve menü</span></button>
+    <button class="admin-nav-item" data-view="data"><span class="admin-nav-icon">⌘</span><span>Yedekleme ve JSON</span></button>
+   </nav>
+   <div class="admin-sidebar-bottom">
+    <div class="admin-connection-mini"><span class="admin-connection-indicator" data-mini-indicator></span><div><strong data-mini-status>Bağlantı yok</strong><small data-mini-user>GitHub bekleniyor</small></div></div>
+    <button class="admin-nav-item" data-view="connection"><span class="admin-nav-icon">⌁</span><span>GitHub bağlantısı</span></button>
+    <a class="admin-back-site" href="../index.html">← Siteye geri dön</a>
+   </div>
+  </aside>
+
+  <section class="admin-main">
+   <div class="admin-pagebar">
+    <div><p class="admin-kicker" data-breadcrumb>GENEL BAKIŞ</p><h1 data-view-title>Merhaba, <em>yönetici.</em></h1></div>
+    <div class="admin-pagebar-actions">
+     <span class="admin-save-state" data-global-status><i></i> Hazır</span>
+     <button class="admin-icon-button" type="button" data-refresh-all aria-label="Verileri yenile" title="Verileri yenile">↻</button>
+    </div>
+   </div>
+
+   <section class="admin-view is-active" data-panel="overview">
+    <div class="admin-welcome">
+     <div><span class="admin-kicker">KAYIT DEFTERİ / ÖZET</span><h2>Arşivin tek <em>merkezde.</em></h2><p>Kataloglarını, site görünümünü ve içerik akışını buradan yönet.</p></div>
+     <div class="admin-welcome-stamp"><span>KD</span><small>EST. 2026</small></div>
+    </div>
+    <div class="admin-stat-grid">
+     <article class="admin-stat-card"><span>TOPLAM KAYIT</span><strong data-stat-total>—</strong><small>Arşivdeki tüm içerikler</small><i>✳</i></article>
+     <article class="admin-stat-card"><span>OYUN</span><strong data-stat-games>—</strong><small>IGDB ve manuel kayıtlar</small><i>⌘</i></article>
+     <article class="admin-stat-card"><span>FİLM</span><strong data-stat-movies>—</strong><small>Film kataloğu</small><i>◒</i></article>
+     <article class="admin-stat-card"><span>DİZİ</span><strong data-stat-series>—</strong><small>Dizi kataloğu</small><i>▤</i></article>
+     <article class="admin-stat-card"><span>ANİME</span><strong data-stat-anime>—</strong><small>AniList ve manuel kayıtlar</small><i>✧</i></article>
+    </div>
+    <div class="admin-overview-grid">
+     <article class="admin-surface admin-overview-recent">
+      <div class="admin-section-heading"><div><span class="admin-kicker">KATALOG</span><h2>Son kayıtlar</h2></div><button class="admin-text-button" data-go-catalog type="button">Tüm kayıtlar →</button></div>
+      <div class="admin-recent-list" data-recent-records><div class="admin-loading">GitHub bağlantısı bekleniyor…</div></div>
+     </article>
+     <article class="admin-surface admin-overview-actions">
+      <span class="admin-kicker">HIZLI ERİŞİM</span><h2>Ne yapmak <em>istiyorsun?</em></h2>
+      <button class="admin-quick-action" data-go-igdb type="button"><span class="admin-quick-icon">✳</span><span><strong>Yeni oyun ekle</strong><small>IGDB üzerinden otomatik aktar</small></span><b>↗</b></button>
+      <button class="admin-quick-action" data-go-catalog type="button"><span class="admin-quick-icon">＋</span><span><strong>İçerik kaydı oluştur</strong><small>Herhangi bir kategoriyi elle ekle</small></span><b>↗</b></button>
+      <button class="admin-quick-action" data-go-homepage type="button"><span class="admin-quick-icon">▦</span><span><strong>Ana sayfayı düzenle</strong><small>Rafları ve sıralarını değiştir</small></span><b>↗</b></button>
+     </article>
+    </div>
+    <div class="admin-notice" data-overview-connection><span>!</span><div><strong>GitHub bağlantısı henüz kurulmadı.</strong><p>İçerik okuyup kaydetmek için bir kez token ekle. Tokenın bu cihazda yönetici parolanla şifrelenerek saklanır.</p></div><button class="admin-text-button" data-go-connection type="button">Bağlan →</button></div>
+   </section>
+
+   <section class="admin-view" data-panel="catalog">
+    <div class="admin-view-intro"><div><span class="admin-kicker">İÇERİK YÖNETİMİ</span><h2>Arşiv <em>kayıtları.</em></h2><p>Oyunları, filmleri, dizileri ve animeleri tek yerden düzenle.</p></div><button class="admin-primary-button admin-small-button" data-new-record type="button">＋ Yeni kayıt</button></div>
+    <div class="admin-catalog-layout">
+     <div class="admin-surface admin-records">
+      <div class="admin-record-toolbar"><label class="admin-search"><span>⌕</span><input type="search" data-record-search placeholder="Kayıtlarda ara…"></label><select class="admin-select" data-record-type><option value="">Tüm kategoriler</option><option value="games">Oyunlar</option><option value="movies">Filmler</option><option value="series">Diziler</option><option value="anime">Animeler</option></select><span class="admin-record-count" data-record-count>0 kayıt</span></div>
+      <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>İÇERİK</th><th>KATEGORİ</th><th>YIL</th><th>KAYNAK</th><th></th></tr></thead><tbody data-record-rows><tr><td colspan="5">GitHub bağlantısı bekleniyor.</td></tr></tbody></table></div>
+     </div>
+     <section class="admin-surface admin-editor" data-record-editor>
+      <div class="admin-section-heading"><div><span class="admin-kicker">KAYIT FORMU</span><h2 data-editor-title>Yeni içerik</h2></div><button class="admin-icon-button" data-reset-record type="button" title="Formu temizle">↺</button></div>
+      <form data-record-form>
+       <input type="hidden" name="id">
+       
+       <div class="admin-form-grid">
+        <label class="admin-field"><span>Kategori</span><select name="type" class="admin-select"><option value="games">Oyun</option><option value="movies">Film</option><option value="series">Dizi</option><option value="anime">Anime</option></select></label>
+        <label class="admin-field"><span>İçerik adı *</span><input name="title" required></label>
+        <label class="admin-field"><span>Orijinal ad</span><input name="originalTitle"></label>
+        <label class="admin-field"><span>Yayın tarihi</span><input name="releaseDate" type="date"></label>
+        <label class="admin-field"><span>Türler</span><input name="genres" placeholder="RPG, Aksiyon"></label>
+        <label class="admin-field"><span>Platformlar</span><input name="platforms" placeholder="PC, PlayStation 5"></label>
+        <label class="admin-field admin-span-two"><span>Poster bağlantısı</span><input name="poster" type="url" placeholder="https://…"></label>
+        <label class="admin-field admin-span-two"><span>Arka plan görseli</span><input name="backdrop" type="url" placeholder="https://…"></label>
+        <label class="admin-field"><span>Fragman bağlantısı</span><input name="trailer" type="url"></label>
+        <label class="admin-field"><span>Süre (dakika)</span><input name="runtime" type="number" min="0"></label>
+        <label class="admin-field"><span>Bölüm sayısı</span><input name="episodes" type="number" min="0"></label>
+        <label class="admin-field"><span>Sezon sayısı</span><input name="seasonCount" type="number" min="0"></label>
+        <label class="admin-field"><span>Geliştirici / Stüdyo</span><input name="developer" placeholder="Stüdyo adları, virgülle"></label>
+        <label class="admin-field"><span>Yayıncı</span><input name="publisher" placeholder="Yayıncı adları, virgülle"></label>
+        <label class="admin-field"><span>Yönetmen</span><input name="director"></label>
+        <label class="admin-field"><span>Oyuncular</span><input name="cast" placeholder="Oyuncular, virgülle"></label>
+        <label class="admin-field"><span>Kaynak</span><select name="externalProvider" class="admin-select"><option value="manual">Manuel</option><option value="igdb">IGDB</option><option value="tmdb">TMDB</option><option value="anilist">AniList</option></select></label>
+        <label class="admin-field"><span>Dış kaynak ID</span><input name="externalId"></label>
+        <label class="admin-field"><span>Metacritic</span><input name="metacritic" type="number" min="0" max="100"></label>
+        <label class="admin-field"><span>Kaynak puanı</span><input name="externalRating" type="number" min="0" max="100" step=".1"></label>
+       </div>
+       <label class="admin-field admin-description-field"><span>Açıklama</span><textarea name="description" rows="4"></textarea></label>
+       <div class="admin-form-actions"><button class="admin-primary-button" type="submit" data-record-save>Kaydı kaydet</button><button class="admin-secondary-button" type="button" data-reset-record>Temizle</button></div>
+       <p class="admin-form-note" data-record-message>Değişiklikler onaylandığında GitHub kataloğuna yazılır.</p>
+      </form>
+     </section>
+    </div>
+   </section>
+
+   <section class="admin-view" data-panel="igdb">
+    <div class="admin-view-intro"><div><span class="admin-kicker">OYUN VERİTABANI</span><h2>Oyunu <em>bul ve ekle.</em></h2><p>IGDB üzerinden ara; oyun bilgileri otomatik olarak kataloğa aktarılsın.</p></div><span class="admin-api-logo">IGDB</span></div>
+    <div class="admin-igdb-layout">
+     <article class="admin-surface admin-igdb-search">
+      <span class="admin-kicker">IGDB / TWITCH OAUTH</span>
+      <h3>Yeni oyun ara</h3>
+      <p>Oyun adını yaz. Sunucu tarafında çalışan GitHub Actions, Twitch kimlik bilgileriyle IGDB'de arar ve bulduğu ilk eşleşmeyi oyun kataloğuna ekler.</p>
+      <form data-igdb-form class="admin-igdb-form"><label class="admin-field"><span>Oyun adı</span><input type="search" data-igdb-query required placeholder="Örn. Clair Obscur Expedition 33"></label><button class="admin-primary-button" data-igdb-run type="submit">IGDB'de ara ve ekle <span>→</span></button></form>
+      <div class="admin-task-status" data-igdb-status aria-live="polite"><span class="admin-task-mark">✳</span><div><strong>Aktarım için hazır.</strong><p>Arama yaptığında işlem durumu burada görünecek.</p></div></div>
+      <div class="admin-igdb-requirements"><strong>Bir kerelik kurulum</strong><p>Depo ayarlarında <code>TWITCH_CLIENT_ID</code> ve <code>TWITCH_CLIENT_SECRET</code> adlı GitHub Actions Secrets tanımlı olmalı. Tokenın ayrıca <code>Actions: Read and write</code> izni bulunmalı.</p><a href="https://github.com/umutmelihakyol/umutmelihakyol/settings/secrets/actions" target="_blank" rel="noopener">Actions Secrets ayarlarını aç ↗</a></div>
+     </article>
+     <article class="admin-surface admin-igdb-guide">
+      <span class="admin-kicker">AKTARIM AKIŞI</span><h3>Nasıl çalışır?</h3>
+      <ol class="admin-steps"><li><b>01</b><span><strong>Arama isteği</strong><small>Oyun adını IGDB iş akışına gönder.</small></span></li><li><b>02</b><span><strong>API sorgusu</strong><small>Twitch OAuth ile IGDB'den temel bilgiler çekilir.</small></span></li><li><b>03</b><span><strong>Otomatik kayıt</strong><small>Poster, açıklama, tür, platform ve şirket bilgileri eklenir.</small></span></li><li><b>04</b><span><strong>Yayına hazırlık</strong><small>Yeni kayıt GitHub kataloğuna yazılır; site yenilenir.</small></span></li></ol>
+      <p class="admin-muted-note">Aynı IGDB kaydı daha önce eklenmişse ikinci kez oluşturulmaz. Yanlış eşleşme olursa Arşiv kayıtları bölümünden düzenleyebilirsin.</p>
+     </article>
+    </div>
+    <div class="admin-surface admin-workflow-history"><div class="admin-section-heading"><div><span class="admin-kicker">GITHUB ACTIONS</span><h2>Son aktarım</h2></div><a class="admin-text-button" href="https://github.com/umutmelihakyol/umutmelihakyol/actions/workflows/import-igdb.yml" target="_blank" rel="noopener">Tüm işlemler ↗</a></div><div data-igdb-history class="admin-history-row">Henüz bu oturumda aktarım yapılmadı.</div></div>
+   </section>
+
+   <section class="admin-view" data-panel="other-apis">
+    <div class="admin-view-intro"><div><span class="admin-kicker">HARİCİ VERİ KAYNAKLARI</span><h2>Diğer <em>kataloglar.</em></h2><p>Film, dizi ve anime kayıtlarını güvenilir API kaynaklarından aktar.</p></div></div>
+    <div class="admin-api-grid">
+     <article class="admin-surface admin-api-card"><div class="admin-api-heading"><span class="admin-api-symbol anilist-symbol">A</span><div><span class="admin-kicker">ANIME / GRAPHQL</span><h3>AniList</h3></div><span class="admin-api-badge">Anahtar gerektirmez</span></div><label class="admin-field"><span>Anime adı</span><input type="search" data-anilist-query placeholder="Anime ara…"></label><button class="admin-secondary-button" type="button" data-anilist-search>AniList'te ara</button><div class="admin-api-results" data-anilist-results></div></article>
+     <article class="admin-surface admin-api-card"><div class="admin-api-heading"><span class="admin-api-symbol tmdb-symbol">T</span><div><span class="admin-kicker">FİLM / DİZİ</span><h3>TMDB</h3></div><span class="admin-api-badge">Read Access Token</span></div><label class="admin-field"><span>TMDB Read Access Token</span><input type="password" data-tmdb-token autocomplete="off" placeholder="Tokenını gir"></label><div class="admin-inline-fields"><label class="admin-field"><span>Tür</span><select class="admin-select" data-tmdb-type><option value="movie">Film</option><option value="tv">Dizi</option></select></label><label class="admin-field"><span>Başlık</span><input type="search" data-tmdb-query placeholder="İçerik ara…"></label></div><button class="admin-secondary-button" type="button" data-tmdb-search>TMDB'de ara</button><div class="admin-api-results" data-tmdb-results></div><small class="admin-form-note">TMDB tokenı, bu cihazda yönetici parolanla şifrelenmiş olarak saklanabilir.</small></article>
+    </div>
+   </section>
+
+   <section class="admin-view" data-panel="homepage">
+    <div class="admin-view-intro"><div><span class="admin-kicker">ÖN YÜZ / RAF DÜZENİ</span><h2>Ana sayfanı <em>tasarla.</em></h2><p>Hangi içerik raflarının gösterileceğini, sırasını ve başlıklarını ayarla.</p></div><button class="admin-primary-button admin-small-button" data-save-homepage type="button">Değişiklikleri kaydet</button></div>
+    <div class="admin-surface admin-homepage-editor"><div class="admin-section-heading"><div><span class="admin-kicker">ANA SAYFA RAF YÖNETİMİ</span><h2>Görünen bölümler</h2></div><span class="admin-record-count" data-homepage-count>0 bölüm</span></div>
+     <div class="admin-homepage-list" data-homepage-sections></div>
+     <div class="admin-add-section"><label class="admin-field"><span>Yeni raf kategorisi</span><select class="admin-select" data-new-section-type><option value="games">Oyunlar</option><option value="movies">Filmler</option><option value="series">Diziler</option><option value="anime">Animeler</option></select></label><button class="admin-secondary-button" data-add-section type="button">＋ Bölüm ekle</button></div>
+     <p class="admin-form-note">Sıralama ana sayfadaki rafların sırasını belirler. Görünür olmayan raflar katalogda kalır, yalnızca ana sayfada gizlenir.</p>
+    </div>
+   </section>
+
+   <section class="admin-view" data-panel="settings">
+    <div class="admin-view-intro"><div><span class="admin-kicker">TEMA / NAVİGASYON / METİNLER</span><h2>Sitenin <em>kimliğini</em> düzenle.</h2><p>Renkleri, marka metinlerini, ana sayfa girişini ve menü bağlantılarını değiştir.</p></div><button class="admin-primary-button admin-small-button" data-save-settings type="button">Site ayarlarını kaydet</button></div>
+    <form class="admin-settings-layout" data-settings-form>
+     <article class="admin-surface admin-settings-card"><div class="admin-section-heading"><div><span class="admin-kicker">MARKA KİMLİĞİ</span><h2>Site bilgileri</h2></div></div>
+      <label class="admin-field"><span>Site adı</span><input name="siteName" required></label>
+      <label class="admin-field"><span>Açıklama</span><textarea name="description" rows="3"></textarea></label>
+      <div class="admin-inline-fields"><label class="admin-field"><span>Vurgu rengi</span><input name="accent" type="color"></label><label class="admin-field"><span>Varsayılan tema</span><select name="defaultTheme" class="admin-select"><option value="dark">Koyu</option><option value="light">Açık</option></select></label></div>
+      <label class="admin-field"><span>Alt bilgi metni</span><input name="footerText"></label>
+     </article>
+     <article class="admin-surface admin-settings-card"><div class="admin-section-heading"><div><span class="admin-kicker">ANA SAYFA GİRİŞİ</span><h2>Karşılama alanı</h2></div></div>
+      <label class="admin-field"><span>Üst küçük başlık</span><input name="heroEyebrow"></label>
+      <label class="admin-field"><span>Birinci satır</span><input name="heroTitleLine1"></label>
+      <div class="admin-inline-fields"><label class="admin-field"><span>İkinci satır</span><input name="heroTitleLine2"></label><label class="admin-field"><span>Vurgulu kelime</span><input name="heroEmphasis"></label></div>
+      <label class="admin-field"><span>Başlık sonu</span><input name="heroSuffix"></label>
+      <label class="admin-field"><span>Açıklama</span><textarea name="heroDescription" rows="3"></textarea></label>
+      <div class="admin-inline-fields"><label class="admin-field"><span>Buton metni</span><input name="heroButtonLabel"></label><label class="admin-field"><span>Buton bağlantısı</span><input name="heroButtonHref"></label></div>
+      <label class="admin-field"><span>Alt kısa not</span><input name="heroNote"></label>
+     </article>
+     <article class="admin-surface admin-settings-card admin-navigation-editor"><div class="admin-section-heading"><div><span class="admin-kicker">SİTE MENÜSÜ</span><h2>Navigasyon bağlantıları</h2></div><button class="admin-text-button" data-add-nav type="button">＋ Bağlantı ekle</button></div>
+      <div class="admin-navigation-list" data-navigation-list></div>
+      <p class="admin-form-note">Bağlantı sırası üst menüdeki sıradır. Gizlediğin bağlantı sadece menüden kalkar; sayfa silinmez.</p>
+     </article>
+    </form>
+   </section>
+
+   <section class="admin-view" data-panel="data">
+    <div class="admin-view-intro"><div><span class="admin-kicker">DOSYALAR / GÜVENLİ YEDEK</span><h2>Verini <em>koru.</em></h2><p>Katalogları yedekle, geri yükle veya tek tek JSON dosyalarını düzenle.</p></div></div>
+    <div class="admin-backup-grid">
+     <article class="admin-surface"><span class="admin-kicker">TAM YEDEK</span><h3>Site verilerini dışa aktar</h3><p>Oyun, film, dizi, anime, ana sayfa ve site ayarlarını tek JSON dosyasına indir.</p><button class="admin-secondary-button" data-export-backup type="button">↓ Yedeği indir</button></article>
+     <article class="admin-surface"><span class="admin-kicker">YEDEKTEN DÖN</span><h3>JSON yedeğini geri yükle</h3><p>Geçerli bir Kayıt Defteri yedeği seç. Var olan dosyalar üzerine yazılmadan önce onay istenir.</p><label class="admin-file-picker">Yedek dosyası seç <input type="file" data-import-backup accept="application/json,.json"></label></article>
+    </div>
+    <article class="admin-surface admin-raw-json"><div class="admin-section-heading"><div><span class="admin-kicker">GELİŞMİŞ</span><h2>JSON dosya düzenleyici</h2></div></div>
+     <div class="admin-inline-fields"><label class="admin-field"><span>Dosya</span><select class="admin-select" data-json-file><option value="data/games.json">games.json</option><option value="data/movies.json">movies.json</option><option value="data/series.json">series.json</option><option value="data/anime.json">anime.json</option><option value="data/genres.json">genres.json</option><option value="data/homepage.json">homepage.json</option><option value="data/settings.json">settings.json</option></select></label><button class="admin-secondary-button" data-load-json type="button">Dosyayı oku</button><button class="admin-primary-button" data-save-json type="button">Kaydet</button></div>
+     <label class="admin-field"><span>JSON içeriği</span><textarea class="admin-json-editor" data-json-content rows="18" spellcheck="false"></textarea></label>
+    </article>
+   </section>
+
+   <section class="admin-view" data-panel="connection">
+    <div class="admin-view-intro"><div><span class="admin-kicker">GITHUB / TOKEN YÖNETİMİ</span><h2>Bağlantını <em>kur.</em></h2><p>Depoya erişim için tokenını bir kez tanımla. Tekrar istememesi için bu cihazda yönetici parolanla şifrelenmiş şekilde saklanır.</p></div></div>
+    <div class="admin-connection-layout">
+     <article class="admin-surface"><div class="admin-section-heading"><div><span class="admin-kicker">GITHUB REPOSITORY</span><h2>GitHub hesabı</h2></div><span class="admin-connection-state" data-connection-state>Bağlı değil</span></div>
+      <label class="admin-field"><span>Fine-grained Personal Access Token</span><input type="password" data-github-token autocomplete="off" placeholder="github_pat_…"></label>
+      <div class="admin-connection-buttons"><button class="admin-primary-button" data-connect type="button">Bağlan ve şifreli kaydet</button><button class="admin-secondary-button" data-forget-token type="button">Bu cihazdaki tokenı sil</button></div>
+      <p class="admin-form-note" data-connection-message>Token henüz tanımlanmadı.</p>
+     </article>
+     <article class="admin-surface"><span class="admin-kicker">GEREKLİ İZİNLER</span><h3>Token oluştururken</h3>
+      <ol class="admin-permission-list"><li><b>Repository access</b><span>Only select repositories → umutmelihakyol</span></li><li><b>Contents</b><span>Read and write</span></li><li><b>Actions</b><span>Read and write (IGDB araması için)</span></li></ol>
+      <a class="admin-text-button" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained token oluştur ↗</a>
+      <div class="admin-security-note"><strong>Şifreli saklama hakkında</strong><p>Token tarayıcıya düz metin olarak yazılmaz. Yönetici parolanla PBKDF2/AES-GCM kullanılarak şifrelenir ve yalnızca bu tarayıcı profilinde saklanır. Sayfa açıldığında parolanla çözülür. Site kodunu değiştirme yetkisi olan biri, açık oturum sırasında tokena erişebilir; bu yöntem sunucu taraflı kimlik doğrulama değildir.</p></div>
+     </article>
+    </div>
+   </section>
+
+   <footer class="admin-footer"><span>KAYIT DEFTERİ / YÖNETİM MERKEZİ</span><span data-admin-footer-status>Yerel arayüz · GitHub JSON veri kaynağı</span></footer>
+  </section>
+ </div>
+</main>
+<div class="admin-toast-region" data-admin-toast aria-live="polite"></div>
+</body>
+</html>
