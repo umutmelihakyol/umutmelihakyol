@@ -566,6 +566,10 @@ function anilistRecord(media) {
   role:edge.role || ""
  })).filter(person=>person.name);
  const studios = (media.studios?.nodes || []).map(studio=>studio.name).filter(Boolean);
+ const characters = (media.characters?.edges || []).map(edge=>({
+  name:edge.node?.name?.full || "",
+  voiceActors:(edge.voiceActors || []).map(actor=>actor.name?.full).filter(Boolean)
+ })).filter(character=>character.name);
  const trailer = media.trailer?.id
   ? media.trailer.site === "youtube" ? "https://www.youtube.com/watch?v="+media.trailer.id
    : media.trailer.site === "dailymotion" ? "https://www.dailymotion.com/video/"+media.trailer.id : ""
@@ -582,6 +586,7 @@ function anilistRecord(media) {
   platforms:[],studio:studios,studios,developer:studios,staff,
   director:staff.filter(person=>/director/i.test(person.role)).map(person=>person.name),
   writers:staff.filter(person=>/writer|script|series composition/i.test(person.role)).map(person=>person.name),
+  cast:characters,
   episodes:media.episodes || null,runtime:media.duration || null,
   season:media.season && media.seasonYear ? media.season+" "+media.seasonYear : "",
   format:media.format || "",contentStatus:media.status || "",
@@ -655,6 +660,9 @@ function tmdbRecord(detail,type) {
   description:detail.overview || "",tagline:detail.tagline || "",
   poster:detail.poster_path?"https://image.tmdb.org/t/p/w500"+detail.poster_path:"",
   backdrop:detail.backdrop_path?"https://image.tmdb.org/t/p/w1280"+detail.backdrop_path:"",
+  posters,backdrops,logos,
+  images:{posters,backdrops,logos},
+  videos:(detail.videos?.results||[]).map(video=>({name:video.name,site:video.site,key:video.key,type:video.type,official:video.official})),
   releaseDate:detail.release_date || detail.first_air_date || "",endDate:detail.last_air_date || "",
   genres:(detail.genres || []).map(genre=>genre.name).filter(Boolean),
   runtime:detail.runtime || detail.episode_run_time?.[0] || null,
