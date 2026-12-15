@@ -35,11 +35,11 @@ Yönetici parolası PBKDF2 tabanlı istemci doğrulamasıdır. GitHub Pages stat
 
 ### API aktarımı
 
-- **AniList:** Admin > API aktarımı bölümünde anime ara; seçtiğin kaydı forma aktar, kontrol et ve kaydet.
-- **TMDB:** Admin > API aktarımı bölümüne TMDB Read Access Token gir; film veya dizi ara, önizle ve forma aktar. Token sayfa belleğinde kalır, depoya yazılmaz.
-- **IGDB:** Depo ayarlarından Actions secrets bölümüne `TWITCH_CLIENT_ID` ve `TWITCH_CLIENT_SECRET` ekle. Sonra Actions > Import game from IGDB iş akışını `workflow_dispatch` ile çalıştırıp oyun adını gir. İş akışı `data/games.json` dosyasına yeni kaydı ekler ve commit eder. IGDB anahtarı tarayıcıya gönderilmez.
+- **AniList:** Anime ara ve `Arşive ekle` seç. Özet, kapak, tarih, tür, stüdyo, ekip, sezon/bölüm ve kaynak puanı otomatik kaydedilir.
+- **TMDB:** Read Access Tokenı bir kez gir. Film veya dizi ara ve `Arşive ekle` seç. Ayrıntı uç noktalarından türler, oyuncular, yönetmen/yaratıcılar, şirketler, sezonlar, bölümler, fragman ve puanlar otomatik doldurulur. Token yönetici parolanla şifrelenmiş cihaz kasasında saklanır.
+- **IGDB:** Depo Actions Secrets alanında `TWITCH_CLIENT_ID` ve `TWITCH_CLIENT_SECRET` bulunmalı. Yönetim Merkezi → Oyun ekle · IGDB alanında oyun adını ara. Poster, görseller, türler, platformlar, şirketler, modlar, temalar, bağlantılar ve kaynak puanları iş akışında otomatik eklenir.
 
-Dış kaynaklardan gelen kayıtları kaydetmeden önce düzenle. Kaynak kullanımı, atıf ve görsel hakları ilgili sağlayıcının şartlarına tabidir.
+İçerik kayda eklendikten sonra `Kişisel takibi aç` bağlantısıyla detay sayfasına geç. Sen yalnızca başlama tarihi, bitirme tarihi ve kişisel puanını girersin; durum bu tarihlerden otomatik hesaplanır. Dış kaynaklardan gelen kayıtları ve görselleri kullanırken ilgili sağlayıcının atıf ve kullanım koşullarına uy.
 
 ## Veri modeli
 

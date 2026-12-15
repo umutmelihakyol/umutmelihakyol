@@ -688,3 +688,32 @@ h1 em, h2 em { color: var(--accent); font-family: Georgia, "Times New Roman", se
  .generic-page > form.search-tools[data-global-search] { grid-template-columns:minmax(0, 1fr) 104px !important; }
  .page-heading { padding: 48px 0 28px; }
 }
+
+
+/* Automatic catalogue metadata and date-only personal tracking */
+.detail-source-line { margin-top:18px; color:var(--quiet); font-size:9px; letter-spacing:.04em; }
+.detail-source-line a { color:var(--accent); }
+.detail-metadata { margin:0 0 34px; padding:23px 25px; border:1px solid var(--line); background:var(--surface); }
+.detail-metadata-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:15px; }
+.detail-metadata-heading .eyebrow { margin:0; }
+.detail-metadata-heading>span { color:var(--quiet); font-size:8px; letter-spacing:.14em; }
+.detail-meta-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 20px; }
+.detail-meta-item { min-width:0; padding:12px 0; border-top:1px solid var(--line); }
+.detail-meta-item>span { display:block; margin-bottom:5px; color:var(--quiet); font-size:9px; letter-spacing:.06em; }
+.detail-meta-item>strong { display:block; color:var(--text); font-size:11px; font-weight:500; line-height:1.65; overflow-wrap:anywhere; }
+.tracking-panel-simple { margin-top:28px; }
+.tracking-subtitle { margin:6px 0 0; color:var(--muted); font-size:11px; line-height:1.7; }
+.tracking-auto-status { flex:none; padding:8px 12px; border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line)); color:var(--accent); font-size:10px; }
+.tracking-grid-simple { grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:22px; }
+.tracking-auto-note { margin:13px 0 0; color:var(--quiet); font-size:9px; line-height:1.65; }
+@media(max-width:760px) {
+ .detail-meta-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px; }
+ .tracking-grid-simple { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .tracking-grid-simple .field:last-child { grid-column:1/-1; }
+}
+@media(max-width:520px) {
+ .detail-metadata { padding:17px; }
+ .detail-meta-grid,.tracking-grid-simple { grid-template-columns:1fr; }
+ .tracking-grid-simple .field:last-child { grid-column:auto; }
+ .tracking-auto-status { align-self:flex-start; }
+}

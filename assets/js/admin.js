@@ -513,17 +513,89 @@ function safeHref(value) {
  if (!href || /^(javascript|data|vbscript):/i.test(href) || href.startsWith("//")) return "#";
  return href;
 }
+function toIsoDate(value) {
+ if (!value?.year) return "";
+ const month = String(value.month || 1).padStart(2,"0");
+ const day = String(value.day || 1).padStart(2,"0");
+ return value.year + "-" + month + "-" + day;
+}
+function trackingUrl(item) {
+ return "../detail.html?type=" + encodeURIComponent(item.type) + "&id=" + encodeURIComponent(item.id);
+}
+async function saveImportedRecord(item) {
+ const path = CATALOGS[item.type];
+ if (!path) throw Error("Bu içerik kategorisi desteklenmiyor.");
+ const file = await readGitHubFile(path);
+ const existing = file.data.items.find(entry =>
+  entry.id === item.id ||
+  (entry.source?.provider === item.source?.provider && String(entry.source?.id) === String(item.source?.id))
+ );
+ if (existing) return { item:existing, duplicate:true };
+ file.data.items.push(item);
+ await writeGitHubFile(path,JSON.stringify(file.data,null,2),"api: import " + item.title);
+ catalogs[item.type] = file.data.items;
+ renderOverview();
+ renderRecords();
+ $("[data-nav-catalog-count]").textContent = String(getAllRecords().length);
+ return { item, duplicate:false };
+}
+async function importAndLink(item, button, providerLabel, originalLabel="Arşive ekle →") {
+ const original = originalLabel;
+ button.disabled = true;
+ button.textContent = "Kaydediliyor…";
+ try {
+  const result = await saveImportedRecord(item);
+  await loadAllData();
+  const link = document.createElement("a");
+  link.className = "admin-added-link";
+  link.href = trackingUrl(result.item);
+  link.textContent = result.duplicate ? "Zaten arşivde · Takibi aç →" : "Arşive eklendi · Tarih ve puan gir →";
+  button.replaceWith(link);
+  adminToast(result.duplicate ? "Bu kayıt zaten arşivde." : providerLabel + " bilgileri otomatik eklendi.","success");
+ } catch(error) {
+  button.disabled = false;
+  button.textContent = original;
+  adminToast(error.message,"error");
+ }
+}
 function anilistRecord(media) {
  const title = media.title?.userPreferred || media.title?.english || media.title?.romaji || "Anime";
+ const staffEdges = media.staff?.edges || [];
+ const staff = staffEdges.map(edge=>({
+  name:edge.node?.name?.full || edge.node?.name?.native || "",
+  role:edge.role || ""
+ })).filter(person=>person.name);
+ const studios = (media.studios?.nodes || []).map(studio=>studio.name).filter(Boolean);
+ const characters = (media.characters?.edges || []).map(edge=>({
+  name:edge.node?.name?.full || "",
+  voiceActors:(edge.voiceActors || []).map(actor=>actor.name?.full).filter(Boolean)
+ })).filter(character=>character.name);
+ const trailer = media.trailer?.id
+  ? media.trailer.site === "youtube" ? "https://www.youtube.com/watch?v="+media.trailer.id
+   : media.trailer.site === "dailymotion" ? "https://www.dailymotion.com/video/"+media.trailer.id : ""
+  : "";
  return {
-  id:"anime-anilist-"+media.id,type:"anime",title,originalTitle:media.title?.native||"",
+  id:"anime-anilist-"+media.id,type:"anime",title,
+  originalTitle:media.title?.native || media.title?.romaji || "",
   description:String(media.description||"").replace(/<br\s*\/?\s*>/gi,"\n").replace(/<[^>]+>/g,""),
-  poster:media.coverImage?.extraLarge||media.coverImage?.large||"",backdrop:media.bannerImage||"",
-  releaseDate:media.startDate?.year ? media.startDate.year+"-"+String(media.startDate.month||1).padStart(2,"0")+"-"+String(media.startDate.day||1).padStart(2,"0") : "",
-  genres:media.genres||[],platforms:[],studio:media.studios?.nodes?.map(item=>item.name)||[],
-  episodes:media.episodes||null,season:media.season&&media.seasonYear?media.season+" "+media.seasonYear:"",
-  trailer:media.trailer?.site==="youtube"?"https://youtube.com/watch?v="+media.trailer.id:"",
-  source:{provider:"anilist",id:String(media.id)},ratings:{anilist:media.averageScore==null?null:media.averageScore/10},manualFields:[]
+  poster:media.coverImage?.extraLarge || media.coverImage?.large || "",
+  backdrop:media.bannerImage || "",
+  releaseDate:toIsoDate(media.startDate),endDate:toIsoDate(media.endDate),
+  genres:media.genres || [],
+  tags:(media.tags || []).filter(tag=>!tag.isMediaSpoiler).map(tag=>tag.name).filter(Boolean),
+  platforms:[],studio:studios,studios,developer:studios,staff,
+  director:staff.filter(person=>/director/i.test(person.role)).map(person=>person.name),
+  writers:staff.filter(person=>/writer|script|series composition/i.test(person.role)).map(person=>person.name),
+  cast:characters,
+  episodes:media.episodes || null,runtime:media.duration || null,
+  season:media.season && media.seasonYear ? media.season+" "+media.seasonYear : "",
+  format:media.format || "",contentStatus:media.status || "",
+  countryOfOrigin:media.countryOfOrigin || "",sourceMaterial:media.source || "",
+  trailer,sourceUrl:media.siteUrl || "",
+  relations:(media.relations?.edges || []).map(edge=>({relation:edge.relationType,title:edge.node?.title?.userPreferred || ""})).filter(edge=>edge.title),
+  source:{provider:"anilist",id:String(media.id)},
+  ratings:{anilist:media.averageScore==null?null:media.averageScore/10},
+  manualFields:[]
  };
 }
 async function searchAniList() {
@@ -531,63 +603,135 @@ async function searchAniList() {
  const target = $("[data-anilist-results]");
  if (!query) return;
  target.textContent = "AniList aranıyor…";
- const gql = 'query ($search: String) { Page(page:1,perPage:8) { media(search:$search,type:ANIME,sort:SEARCH_MATCH) { id title { userPreferred english romaji native } description coverImage { extraLarge large } bannerImage startDate { year month day } episodes season seasonYear genres averageScore studios { nodes { name } } trailer { id site } } } }';
+ const gql =
+  'query ($search: String) { Page(page:1,perPage:10) { media(search:$search,type:ANIME,sort:SEARCH_MATCH) {'+
+  ' id title { userPreferred english romaji native } format status description coverImage { extraLarge large } bannerImage '+
+  ' startDate { year month day } endDate { year month day } episodes duration season seasonYear countryOfOrigin source '+
+  ' genres averageScore meanScore popularity tags { name rank isMediaSpoiler } '+
+  ' studios { nodes { name isAnimationStudio } } '+
+  ' staff(perPage:15) { edges { role node { name { full native } siteUrl } } } '+
+  ' characters(perPage:20) { edges { node { name { full } } voiceActors(language:JAPANESE) { name { full } } } } '+
+  ' relations { edges { relationType node { id title { userPreferred } } } } trailer { id site } siteUrl '+
+  ' } } }';
  try {
   const response = await fetch("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({query:gql,variables:{search:query}})});
   if (!response.ok) throw Error("AniList HTTP "+response.status);
-  const records = (await response.json()).data?.Page?.media || [];
-  target.innerHTML = records.length ? records.map((media,index)=>'<div class="admin-api-result">'+(media.coverImage?.large?'<img src="'+escapeHTML(media.coverImage.large)+'" alt="" loading="lazy">':'<div class="admin-api-result-placeholder">A</div>')+'<div><strong>'+escapeHTML(media.title?.userPreferred||media.title?.english||media.title?.romaji||"Anime")+'</strong><small>'+escapeHTML(String(media.startDate?.year||"Yıl yok"))+' · '+escapeHTML(String(media.episodes||"?"))+' bölüm</small></div><button type="button" data-anilist-pick="'+index+'">Forma aktar</button></div>').join("") : '<p class="admin-form-note">Sonuç bulunamadı.</p>';
-  $$("[data-anilist-pick]",target).forEach(button=>button.addEventListener("click",()=>{
-   const item = anilistRecord(records[Number(button.dataset.anilistPick)]);
-   resetRecordForm();
-   fillRecordForm({...item,externalProvider:"anilist",externalId:item.source.id});
-   adminToast("AniList kaydı forma aktarıldı. Kontrol edip kaydet.","success");
-  }));
+  const payload = await response.json();
+  if (payload.errors?.length) throw Error(payload.errors[0].message || "AniList sorgusu başarısız.");
+  const records = payload.data?.Page?.media || [];
+  target.innerHTML = records.length ? records.map((media,index)=>{
+   const name = media.title?.userPreferred || media.title?.english || media.title?.romaji || "Anime";
+   const image = media.coverImage?.large || media.coverImage?.extraLarge || "";
+   const subtitle = [media.startDate?.year,media.format,media.episodes ? media.episodes+" bölüm" : ""].filter(Boolean).join(" · ");
+   return '<div class="admin-api-result">'+
+    (image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy">':'<div class="admin-api-result-placeholder">A</div>')+
+    '<div><strong>'+escapeHTML(name)+'</strong><small>'+escapeHTML(subtitle||"Anime kaydı")+'</small><small>'+escapeHTML((media.genres||[]).slice(0,4).join(" · "))+'</small></div>'+
+    '<button type="button" data-anilist-add="'+index+'">Arşive ekle →</button></div>';
+  }).join("") : '<p class="admin-form-note">Sonuç bulunamadı.</p>';
+  $$("[data-anilist-add]",target).forEach(button=>button.addEventListener("click",()=>importAndLink(anilistRecord(records[Number(button.dataset.anilistAdd)]),button,"AniList")));
  } catch(error) { target.textContent = error.message; }
 }
-function tmdbRecord(media,type) {
+function tmdbTrailer(detail) {
+ const videos = detail.videos?.results || [];
+ const best = videos.find(video=>video.site==="YouTube" && video.type==="Trailer" && video.official) ||
+  videos.find(video=>video.site==="YouTube" && video.type==="Trailer") ||
+  videos.find(video=>video.site==="YouTube");
+ return best?.key ? "https://www.youtube.com/watch?v="+best.key : "";
+}
+function tmdbRecord(detail,type) {
+ const movie = type === "movie";
+ const credits = detail.credits || detail.aggregate_credits || {};
+ const cast = (credits.cast || []).slice(0,15).map(person=>({
+  name:person.name,
+  character:person.character || (person.roles||[]).map(role=>role.character).filter(Boolean).join(", "),
+  profile:person.profile_path ? "https://image.tmdb.org/t/p/w185"+person.profile_path : ""
+ })).filter(person=>person.name);
+ const crew = credits.crew || [];
+ const directors = movie ? crew.filter(person=>person.job==="Director").map(person=>person.name) : (detail.created_by || []).map(person=>person.name);
+ const writers = movie ? crew.filter(person=>["Writer","Screenplay","Story"].includes(person.job)).map(person=>person.name) : crew.filter(person=>(person.jobs||[]).some(job=>/writer|screenplay|story/i.test(job.job))).map(person=>person.name);
+ const companies = (detail.production_companies || []).map(company=>company.name).filter(Boolean);
+ const imageData = detail.images || {};
+ const posters = (imageData.posters || []).slice(0,8).map(image=>"https://image.tmdb.org/t/p/w500"+image.file_path);
+ const backdrops = (imageData.backdrops || []).slice(0,8).map(image=>"https://image.tmdb.org/t/p/w1280"+image.file_path);
+ const logos = (imageData.logos || []).slice(0,5).map(image=>"https://image.tmdb.org/t/p/w500"+image.file_path);
+ const networks = (detail.networks || []).map(network=>network.name).filter(Boolean);
+ const movieCertification = (detail.release_dates?.results || []).filter(region=>["US","TR"].includes(region.iso_3166_1)).flatMap(region=>region.release_dates || []).map(item=>item.certification).find(Boolean) || "";
+ const tvCertification = (detail.content_ratings?.results || []).filter(region=>["US","TR"].includes(region.iso_3166_1)).map(region=>region.rating).find(Boolean) || "";
+ const seasons = (detail.seasons || []).filter(season=>Number(season.season_number)>0).map(season=>({number:season.season_number,title:season.name,releaseDate:season.air_date||"",episodes:season.episode_count||0,poster:season.poster_path?"https://image.tmdb.org/t/p/w342"+season.poster_path:""}));
+ const externalId = detail.external_ids?.imdb_id || detail.imdb_id || "";
  return {
-  id:(type==="movie"?"movies":"series")+"-tmdb-"+media.id,
-  type:type==="movie"?"movies":"series",
-  title:media.title||media.name||"",
-  originalTitle:media.original_title||media.original_name||"",
-  description:media.overview||"",
-  poster:media.poster_path?"https://image.tmdb.org/t/p/w500"+media.poster_path:"",
-  backdrop:media.backdrop_path?"https://image.tmdb.org/t/p/w1280"+media.backdrop_path:"",
-  releaseDate:media.release_date||media.first_air_date||"",
-  genres:(media.genre_ids||[]).map(id=>"TMDB:"+id),
-  ratings:{tmdb:media.vote_average??null},
-  source:{provider:"tmdb",id:String(media.id)},manualFields:[]
+  id:(movie?"movies":"series")+"-tmdb-"+detail.id,type:movie?"movies":"series",
+  title:detail.title || detail.name || "",originalTitle:detail.original_title || detail.original_name || "",
+  description:detail.overview || "",tagline:detail.tagline || "",
+  poster:detail.poster_path?"https://image.tmdb.org/t/p/w500"+detail.poster_path:"",
+  backdrop:detail.backdrop_path?"https://image.tmdb.org/t/p/w1280"+detail.backdrop_path:"",
+  posters,backdrops,logos,
+  images:{posters,backdrops,logos},
+  videos:(detail.videos?.results||[]).map(video=>({name:video.name,site:video.site,key:video.key,type:video.type,official:video.official})),
+  releaseDate:detail.release_date || detail.first_air_date || "",endDate:detail.last_air_date || "",
+  genres:(detail.genres || []).map(genre=>genre.name).filter(Boolean),
+  runtime:detail.runtime || detail.episode_run_time?.[0] || null,
+  episodes:detail.number_of_episodes || null,seasonCount:detail.number_of_seasons || seasons.length || null,seasons,
+  studio:companies,publisher:networks.length?networks:companies,productionCompanies:companies,networks,
+  director:directors,writers:[...new Set(writers)],cast,creators:(detail.created_by||[]).map(person=>person.name).filter(Boolean),
+  productionCountries:(detail.production_countries||[]).map(country=>country.name).filter(Boolean),
+  spokenLanguages:(detail.spoken_languages||[]).map(language=>language.english_name||language.name).filter(Boolean),
+  originalLanguage:detail.original_language || "",certification:movie?movieCertification:tvCertification,
+  homepage:detail.homepage || "",officialWebsite:detail.homepage || "",trailer:tmdbTrailer(detail),
+  externalIds:{imdb:externalId},source:{provider:"tmdb",id:String(detail.id)},
+  ratings:{tmdb:detail.vote_average??null},ratingCount:detail.vote_count||0,
+  keywords:(detail.keywords?.keywords||detail.keywords?.results||[]).map(keyword=>keyword.name).filter(Boolean),
+  manualFields:[]
  };
+}
+async function fetchTMDBDetails(id,type) {
+ const namespace = type === "movie" ? "movie" : "tv";
+ const append = type === "movie" ? "credits,videos,images,release_dates,external_ids,keywords" : "aggregate_credits,videos,images,content_ratings,external_ids,keywords";
+ const url = new URL("https://api.themoviedb.org/3/"+namespace+"/"+id);
+ url.searchParams.set("language","tr-TR");
+ url.searchParams.set("append_to_response",append);
+ url.searchParams.set("include_image_language","tr,en,null");
+ const response = await fetch(url,{headers:{Authorization:"Bearer "+tmdbToken,Accept:"application/json"}});
+ if (!response.ok) throw Error("TMDB detay isteği başarısız: HTTP "+response.status);
+ return response.json();
 }
 async function searchTMDB() {
  const query = $("[data-tmdb-query]").value.trim();
- tmdbToken = $("[data-tmdb-token]").value.trim();
+ tmdbToken = $("[data-tmdb-token]").value.trim() || tmdbToken;
  const type = $("[data-tmdb-type]").value;
  const target = $("[data-tmdb-results]");
  if (!tmdbToken || !query) return adminToast("TMDB tokenı ve arama kelimesi gerekli.","error");
  target.textContent = "TMDB aranıyor…";
  try {
   const url = new URL("https://api.themoviedb.org/3/search/"+type);
-  url.searchParams.set("query",query);
-  url.searchParams.set("language","tr-TR");
+  url.searchParams.set("query",query);url.searchParams.set("language","tr-TR");url.searchParams.set("include_adult","false");
   const response = await fetch(url,{headers:{Authorization:"Bearer "+tmdbToken,Accept:"application/json"}});
-  if (!response.ok) throw Error("TMDB HTTP "+response.status+" — Read Access Token kontrol edilmeli.");
+  if (!response.ok) throw Error("TMDB araması başarısız: HTTP "+response.status+" — Read Access Token kontrol edilmeli.");
   const records = (await response.json()).results || [];
-  target.innerHTML = records.length ? records.slice(0,8).map((media,index)=>'<div class="admin-api-result">'+(media.poster_path?'<img src="https://image.tmdb.org/t/p/w342'+escapeHTML(media.poster_path)+'" alt="" loading="lazy">':'<div class="admin-api-result-placeholder">T</div>')+'<div><strong>'+escapeHTML(media.title||media.name||"Başlıksız")+'</strong><small>'+escapeHTML(media.release_date||media.first_air_date||"Tarih yok")+' · '+escapeHTML(String(media.vote_average??"—"))+'</small></div><button type="button" data-tmdb-pick="'+index+'">Forma aktar</button></div>').join("") : '<p class="admin-form-note">Sonuç bulunamadı.</p>';
-  $$("[data-tmdb-pick]",target).forEach(button=>button.addEventListener("click",()=>{
-   const item = tmdbRecord(records[Number(button.dataset.tmdbPick)],type);
-   resetRecordForm();
-   fillRecordForm({...item,externalProvider:"tmdb",externalId:item.source.id});
-   adminToast("TMDB kaydı forma aktarıldı. Kontrol edip kaydet.","success");
+  target.innerHTML = records.length ? records.slice(0,10).map((media,index)=>{
+   const name=media.title||media.name||"Başlıksız";
+   const image=media.poster_path?"https://image.tmdb.org/t/p/w342"+media.poster_path:"";
+   const subtitle=[media.release_date||media.first_air_date,media.vote_average?"TMDB "+media.vote_average.toFixed(1):""].filter(Boolean).join(" · ");
+   return '<div class="admin-api-result">'+
+    (image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy">':'<div class="admin-api-result-placeholder">T</div>')+
+    '<div><strong>'+escapeHTML(name)+'</strong><small>'+escapeHTML(subtitle||"Katalog kaydı")+'</small><small>'+escapeHTML((media.overview||"").slice(0,125))+'</small></div>'+
+    '<button type="button" data-tmdb-add="'+index+'">Arşive ekle →</button></div>';
+  }).join("") : '<p class="admin-form-note">Sonuç bulunamadı.</p>';
+  $$("[data-tmdb-add]",target).forEach(button=>button.addEventListener("click",async()=>{
+   const source=records[Number(button.dataset.tmdbAdd)],original=button.textContent;
+   button.disabled=true;button.textContent="Detaylar alınıyor…";
+   try {
+    const detail=await fetchTMDBDetails(source.id,type);
+    await importAndLink(tmdbRecord(detail,type),button,"TMDB",original);
+   } catch(error) { button.disabled=false;button.textContent=original;adminToast(error.message,"error"); }
   }));
   if (sessionPassword && token) await saveEncryptedVault();
  } catch(error) { target.textContent = error.message; }
 }
-function renderIGDBStatus(kind,title,description,runUrl="") {
+function renderIGDBStatus(kind,title,description,runUrl="",trackingHref="") {
  const root = $("[data-igdb-status]");
  root.className = "admin-task-status" + (kind ? " is-"+kind : "");
- root.innerHTML = '<span class="admin-task-mark">'+(kind==="success"?"✓":kind==="error"?"!":"✳")+'</span><div><strong>'+escapeHTML(title)+'</strong><p>'+escapeHTML(description)+'</p>'+(runUrl?'<a class="admin-text-button" href="'+escapeHTML(runUrl)+'" target="_blank" rel="noopener">GitHub işlem ayrıntısı ↗</a>':"")+'</div>';
+ root.innerHTML = '<span class="admin-task-mark">'+(kind==="success"?"✓":kind==="error"?"!":"✳")+'</span><div><strong>'+escapeHTML(title)+'</strong><p>'+escapeHTML(description)+'</p>'+(trackingHref?'<a class="admin-added-link" href="'+escapeHTML(trackingHref)+'">İzleme/oynama tarihini ve puanını gir →</a>':'')+(runUrl?'<a class="admin-text-button" href="'+escapeHTML(runUrl)+'" target="_blank" rel="noopener">GitHub işlem ayrıntısı ↗</a>':'')+'</div>';
 }
 const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
 async function runIGDBImport(event) {
@@ -599,16 +743,16 @@ async function runIGDBImport(event) {
  button.disabled = true;
  button.textContent = "İşlem başlatılıyor…";
  const startedAt = Date.now();
- renderIGDBStatus("running","IGDB aktarımı başlatılıyor","Oyun araması güvenli GitHub Actions iş akışına gönderiliyor.");
+ renderIGDBStatus("running","IGDB aktarımı başlatılıyor","Oyun adı güvenli GitHub Actions iş akışına gönderiliyor.");
  try {
   await githubRequest("actions/workflows/import-igdb.yml/dispatches",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({ref:BRANCH,inputs:{query}})
   });
-  renderIGDBStatus("running","IGDB araması çalışıyor","“"+query+"” aranıyor. GitHub iş akışının tamamlanması bekleniyor.");
+  renderIGDBStatus("running","IGDB araması çalışıyor","“"+query+"” aranıyor; oyun bilgileri otomatik hazırlanıyor.");
   let run = null;
-  for (let attempt=0;attempt<36;attempt++) {
+  for (let attempt=0;attempt<40;attempt++) {
    await sleep(3000);
    const listData = await githubRequest("actions/workflows/import-igdb.yml/runs?branch="+BRANCH+"&event=workflow_dispatch&per_page=10");
    const runs = listData?.workflow_runs || [];
@@ -619,17 +763,27 @@ async function runIGDBImport(event) {
   igdbRunUrl = run.html_url || "";
   $("[data-igdb-history]").innerHTML = '<span>'+(run.conclusion==="success"?"✓":"!")+'</span><strong>'+escapeHTML(query)+'</strong><a href="'+escapeHTML(igdbRunUrl)+'" target="_blank" rel="noopener">İşlem #'+run.run_number+' ↗</a>';
   if (run.status!=="completed") {
-   renderIGDBStatus("running","İşlem hâlâ sürüyor","Aktarım arka planda devam ediyor. GitHub Actions sayfasından durumu takip edebilirsin.",igdbRunUrl);
+   renderIGDBStatus("running","İşlem hâlâ sürüyor","Aktarım arka planda devam ediyor. GitHub Actions sayfasından takip edebilirsin.",igdbRunUrl);
    return;
   }
   if (run.conclusion!=="success") {
-   renderIGDBStatus("error","IGDB aktarımı başarısız","Eşleşme bulunamamış olabilir veya Twitch/IGDB Secret ya da Actions izni eksik. Ayrıntılar GitHub Actions kaydında.",igdbRunUrl);
+   renderIGDBStatus("error","IGDB aktarımı başarısız","Oyun bulunamamış olabilir veya Twitch Secrets / Actions izni eksik. Ayrıntıları GitHub Actions kaydında görebilirsin.",igdbRunUrl);
    return;
   }
-  await sleep(1800);
+  await sleep(2500);
   await loadAllData();
-  renderIGDBStatus("success","IGDB aktarımı tamamlandı","“"+query+"” için iş akışı başarıyla bitti. Katalog yenilendi; aynı kayıt daha önce varsa ikinci kez eklenmedi.",igdbRunUrl);
-  adminToast("IGDB oyun aktarımı tamamlandı.","success");
+  const normal = value=>String(value||"").toLocaleLowerCase("tr").replace(/[^a-z0-9ğüşöçıİĞÜŞÖÇ]+/g,"").replace(/ı/g,"i");
+  const imported = catalogs.games.find(item=>
+   item.source?.provider==="igdb" &&
+   (normal(item.source?.query)===normal(query) || normal(item.title)===normal(query))
+  );
+  if (imported) {
+   renderIGDBStatus("success","Oyun arşive eklendi","IGDB; poster, açıklama, türler, platformlar, şirketler, görseller ve kaynak puanlarını otomatik doldurdu.",igdbRunUrl,trackingUrl(imported));
+   adminToast("Oyun bilgileri arşive eklendi.","success");
+  } else {
+   renderIGDBStatus("success","IGDB işlemi tamamlandı","İş akışı başarıyla bitti. Katalog sayfasını yenileyerek yeni oyunu kontrol et.",igdbRunUrl);
+   adminToast("IGDB iş akışı tamamlandı.","success");
+  }
  } catch(error) {
   renderIGDBStatus("error","Aktarım başlatılamadı",error.message);
   adminToast(error.message,"error");

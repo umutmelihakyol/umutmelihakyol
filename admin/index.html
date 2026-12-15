@@ -7,14 +7,14 @@
 <title>Yönetim Merkezi — Kayıt Defteri</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../assets/icons/mark.svg">
-<link rel="stylesheet" href="../assets/css/site.css?v=20261215-6">
-<link rel="stylesheet" href="../assets/css/admin.css?v=20261215-1">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261215-7">
+<link rel="stylesheet" href="../assets/css/admin.css?v=20261215-2">
 <script>
 if(location.protocol==="http:"&&location.hostname!=="localhost"){
  location.replace("https://"+location.host+location.pathname+location.search+location.hash);
 }
 </script>
-<script type="module" src="../assets/js/admin.js?v=20261215-6"></script>
+<script type="module" src="../assets/js/admin.js?v=20261215-7"></script>
 </head>
 <body class="admin-body" data-page="admin">
 <a class="skip-link" href="#admin-main">İçeriğe geç</a>
@@ -148,7 +148,7 @@ if(location.protocol==="http:"&&location.hostname!=="localhost"){
      <article class="admin-surface admin-igdb-search">
       <span class="admin-kicker">IGDB / TWITCH OAUTH</span>
       <h3>Yeni oyun ara</h3>
-      <p>Oyun adını yaz. Sunucu tarafında çalışan GitHub Actions, Twitch kimlik bilgileriyle IGDB'de arar ve bulduğu ilk eşleşmeyi oyun kataloğuna ekler.</p>
+      <p>Oyun adını yaz. IGDB; poster, görseller, açıklama, çıkış tarihi, tür, platform, geliştirici, yayıncı, oyun modları, temalar ve puan bilgilerini otomatik getirir. Ekledikten sonra yalnızca kişisel tarih ve puanını girersin.</p>
       <form data-igdb-form class="admin-igdb-form"><label class="admin-field"><span>Oyun adı</span><input type="search" data-igdb-query required placeholder="Örn. Clair Obscur Expedition 33"></label><button class="admin-primary-button" data-igdb-run type="submit">IGDB'de ara ve ekle <span>→</span></button></form>
       <div class="admin-task-status" data-igdb-status aria-live="polite"><span class="admin-task-mark">✳</span><div><strong>Aktarım için hazır.</strong><p>Arama yaptığında işlem durumu burada görünecek.</p></div></div>
       <div class="admin-igdb-requirements"><strong>Bir kerelik kurulum</strong><p>Depo ayarlarında <code>TWITCH_CLIENT_ID</code> ve <code>TWITCH_CLIENT_SECRET</code> adlı GitHub Actions Secrets tanımlı olmalı. Tokenın ayrıca <code>Actions: Read and write</code> izni bulunmalı.</p><a href="https://github.com/umutmelihakyol/umutmelihakyol/settings/secrets/actions" target="_blank" rel="noopener">Actions Secrets ayarlarını aç ↗</a></div>
@@ -163,10 +163,10 @@ if(location.protocol==="http:"&&location.hostname!=="localhost"){
    </section>
 
    <section class="admin-view" data-panel="other-apis">
-    <div class="admin-view-intro"><div><span class="admin-kicker">HARİCİ VERİ KAYNAKLARI</span><h2>Diğer <em>kataloglar.</em></h2><p>Film, dizi ve anime kayıtlarını güvenilir API kaynaklarından aktar.</p></div></div>
+    <div class="admin-view-intro"><div><span class="admin-kicker">HARİCİ VERİ KAYNAKLARI</span><h2>Diğer <em>kataloglar.</em></h2><p>Film, dizi ve anime kayıtlarını tek tıkla otomatik olarak arşive ekle. Kişisel tarih ve puanını sonradan gir.</p></div></div>
     <div class="admin-api-grid">
-     <article class="admin-surface admin-api-card"><div class="admin-api-heading"><span class="admin-api-symbol anilist-symbol">A</span><div><span class="admin-kicker">ANIME / GRAPHQL</span><h3>AniList</h3></div><span class="admin-api-badge">Anahtar gerektirmez</span></div><label class="admin-field"><span>Anime adı</span><input type="search" data-anilist-query placeholder="Anime ara…"></label><button class="admin-secondary-button" type="button" data-anilist-search>AniList'te ara</button><div class="admin-api-results" data-anilist-results></div></article>
-     <article class="admin-surface admin-api-card"><div class="admin-api-heading"><span class="admin-api-symbol tmdb-symbol">T</span><div><span class="admin-kicker">FİLM / DİZİ</span><h3>TMDB</h3></div><span class="admin-api-badge">Read Access Token</span></div><label class="admin-field"><span>TMDB Read Access Token</span><input type="password" data-tmdb-token autocomplete="off" placeholder="Tokenını gir"></label><div class="admin-inline-fields"><label class="admin-field"><span>Tür</span><select class="admin-select" data-tmdb-type><option value="movie">Film</option><option value="tv">Dizi</option></select></label><label class="admin-field"><span>Başlık</span><input type="search" data-tmdb-query placeholder="İçerik ara…"></label></div><button class="admin-secondary-button" type="button" data-tmdb-search>TMDB'de ara</button><div class="admin-api-results" data-tmdb-results></div><small class="admin-form-note">TMDB tokenı, bu cihazda yönetici parolanla şifrelenmiş olarak saklanabilir.</small></article>
+     <article class="admin-surface admin-api-card"><div class="admin-api-heading"><span class="admin-api-symbol anilist-symbol">A</span><div><span class="admin-kicker">ANIME / GRAPHQL</span><h3>AniList</h3></div><span class="admin-api-badge">Anahtar gerektirmez</span></div><label class="admin-field"><span>Anime adı</span><input type="search" data-anilist-query placeholder="Anime ara…"></label><button class="admin-secondary-button" type="button" data-anilist-search>AniList'te ara</button><div class="admin-api-results" data-anilist-results></div><small class="admin-form-note">Sonuçtan “Arşive ekle” seçeneğine tıklaman yeterli. Özet, kapak, tür, tarih, stüdyo ve ekip bilgileri otomatik kaydedilir.</small></article>
+     <article class="admin-surface admin-api-card"><div class="admin-api-heading"><span class="admin-api-symbol tmdb-symbol">T</span><div><span class="admin-kicker">FİLM / DİZİ</span><h3>TMDB</h3></div><span class="admin-api-badge">Read Access Token</span></div><label class="admin-field"><span>TMDB Read Access Token</span><input type="password" data-tmdb-token autocomplete="off" placeholder="Tokenını gir"></label><div class="admin-inline-fields"><label class="admin-field"><span>Tür</span><select class="admin-select" data-tmdb-type><option value="movie">Film</option><option value="tv">Dizi</option></select></label><label class="admin-field"><span>Başlık</span><input type="search" data-tmdb-query placeholder="İçerik ara…"></label></div><button class="admin-secondary-button" type="button" data-tmdb-search>TMDB'de ara</button><div class="admin-api-results" data-tmdb-results></div><small class="admin-form-note">Sonuçta “Arşive ekle” dediğinde TMDB tüm ayrıntıları, oyuncuları ve yönetmen bilgilerini otomatik getirir. Tokenın bu cihazda şifreli saklanır.</small></article>
     </div>
    </section>
 
