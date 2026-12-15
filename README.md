@@ -24,7 +24,7 @@ Site GitHub Pages üzerinden derlemesiz olarak yayınlanır. Yerel geliştirme i
 
 ### Admin paneli
 
-1. [Yönetim panelini](https://umutmelihakyol.github.io/umutmelihakyol/admin/) aç ve bu değişiklikle birlikte verilen yönetim parolasını gir.
+1. [Yönetim panelini](https://umutmelihakyol.github.io/umutmelihakyol/admin/) HTTPS üzerinden aç ve yönetim parolasını gir. HTTP istekleri HTTPS'ye yönlendirilir.
 2. GitHub'da bu depoya özel bir *fine-grained personal access token* oluştur.
 3. Yalnızca `umutmelihakyol/umutmelihakyol` deposunu seç; `Contents: Read and write` izni ver.
 4. Tokenı admin paneline yapıştırıp bağlan. Panel GitHub kullanıcı adını ve depoda yazma iznini doğrular.
