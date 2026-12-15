@@ -28,12 +28,14 @@ async function catalogPage(){
  if(g)a=a.filter(x=>(x.genres||[]).includes(g));if(y)a=a.filter(x=>year(x)===y);
  a.sort((x,z)=>s==="newest"?String(z.releaseDate||"").localeCompare(String(x.releaseDate||"")):s==="rating"?Number(z.ratings?.tmdb||z.ratings?.anilist||z.userScore||0)-Number(x.ratings?.tmdb||x.ratings?.anilist||x.userScore||0):title(x).localeCompare(title(z),"tr"));
  $("[data-catalog-count]").textContent=a.length+" KAYIT";cards(grid,a,type);};
- ["[data-catalog-search]","[data-catalog-genre]","[data-catalog-year]","[data-catalog-sort]"].forEach(s=>$(s).addEventListener("input",update));update();
+ ["[data-catalog-search]","[data-catalog-genre]","[data-catalog-year]","[data-catalog-sort]"].forEach(s=>$(s).addEventListener("input",update));
+ $("[data-catalog-controls]")?.addEventListener("submit",event=>{event.preventDefault();update();});update();
 }
 async function searchPage(){
  const q=new URLSearchParams(location.search).get("q")||"";$("[data-search-query]").value=q;
  const run=async()=>{const a=await search($("[data-search-query]").value,$("[data-search-type]").value);$("[data-search-count]").textContent=a.length+" sonuç";$("[data-search-results]").innerHTML=a.length?a.map(x=>card(x,x._type)).join(""):'<div class="empty-box"><h3>Sonuç bulunamadı.</h3><p>Arama kelimesini değiştir veya kategori filtresini kaldır.</p></div>';};
- $("[data-search-query]").addEventListener("input",run);$("[data-search-type]").addEventListener("change",run);await run();
+ $("[data-search-query]").addEventListener("input",run);$("[data-search-type]").addEventListener("change",run);
+ $("[data-global-search]")?.addEventListener("submit",event=>{event.preventDefault();run();});await run();
 }
 async function detail(){
  const p=new URLSearchParams(location.search),type=p.get("type"),id=p.get("id"),root=$("[data-detail]");
