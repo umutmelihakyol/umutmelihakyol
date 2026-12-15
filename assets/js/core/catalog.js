@@ -1,0 +1,5 @@
+import{TYPES}from"./utils.js";const root=new URL("../../../",import.meta.url),cache=new Map();
+export async function list(t,force=false){if(!TYPES.includes(t))throw Error("Bilinmeyen kategori.");if(!force&&cache.has(t))return cache.get(t);const r=await fetch(new URL("data/"+t+".json",root));if(!r.ok)throw Error(t+" kataloğu yüklenemedi.");const j=await r.json(),items=Array.isArray(j)?j:j.items;if(!Array.isArray(items))throw Error(t+".json içinde items dizisi yok.");cache.set(t,items);return items;}
+export async function all(){return Object.fromEntries(await Promise.all(TYPES.map(async t=>[t,await list(t)])));}
+export async function find(t,id){return(await list(t)).find(x=>x.id===id)||null;}
+export async function search(q="",type=""){const data=await all(),n=q.trim().toLocaleLowerCase("tr");return TYPES.filter(t=>!type||type===t).flatMap(t=>data[t].map(item=>({...item,_type:t}))).filter(x=>!n||[x.title,x.originalTitle,x.description,...(x.genres||[]),...(x.platforms||[])].filter(Boolean).join(" ").toLocaleLowerCase("tr").includes(n));}

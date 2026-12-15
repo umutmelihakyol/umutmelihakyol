@@ -1,0 +1,80 @@
+import{all,list,find,search}from"./core/catalog.js";
+import{getStore,getLibrary,getEntry,updateEntry,removeEntry,recent,profile,createCollection,deleteCollection,addCollectionItem,exportData,importData}from"./core/storage.js";
+import{card,cards,statusOptions}from"./core/render.js";
+import{ $, $$,esc,title,poster,year,LABELS,TYPES,toast,download }from"./core/utils.js";
+const page=document.body.dataset.page;
+function shell(){
+ let theme="dark";try{theme=localStorage.getItem("kayit-defteri-theme")||"dark"}catch{}document.documentElement.dataset.theme=theme;
+ $$("[data-theme-toggle]").forEach(b=>b.addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;try{localStorage.setItem("kayit-defteri-theme",theme)}catch{}}));
+ const menu=$("[data-menu-toggle]"),nav=$("[data-site-nav]");if(menu&&nav)menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));nav.classList.toggle("is-open",open);});
+ $$("[data-year]").forEach(n=>n.textContent=new Date().getFullYear());
+ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+ fetch("data/settings.json").then(r=>r.json()).then(s=>{if(s.accent)document.documentElement.style.setProperty("--accent",s.accent);if(s.siteName){$$(".brand-name").forEach(n=>{n.innerHTML=esc(s.siteName).replace(" ","<span>")+"</span>";});document.title=document.title.replace("Kayıt Defteri",s.siteName);}}).catch(()=>{});
+}
+async function home(){
+ const data=await all(),root=$("[data-home-sections]"),config=await fetch("data/homepage.json").then(r=>r.json()).catch(()=>({sections:[]}));
+ root.innerHTML=(config.sections||[]).filter(s=>s.visible!==false).map(s=>{const a=(data[s.type]||[]).slice(0,Number(s.limit)||6);return `<section class="home-shelf"><div class="section-top"><div><p class="eyebrow">${esc(LABELS[s.type]||"KATALOG")}</p><h2>${esc(s.title||"Koleksiyon")}</h2></div><a class="inline-link" href="${s.type}.html">Tümünü gör ↗</a></div>${a.length?`<div class="media-grid media-grid-home">${a.map(x=>card(x,s.type)).join("")}</div>`:'<div class="shelf-empty"><span>＋</span><div><strong>Bu raf henüz boş.</strong><p>Yönetim panelinden içerik eklediğinde burada görünecek.</p></div></div>'}</section>`;}).join("");
+ const cont=$("[data-continue]"),entries=Object.values(getLibrary()).filter(e=>["Oynuyorum","Tekrar oynuyorum","İzliyorum"].includes(e.status)),html=[];
+ for(const e of entries.slice(0,6)){const i=await find(e.type,e.itemId);if(i)html.push(card(i,e.type));}
+ if(cont)cont.innerHTML=html.length?html.join(""):'<div class="shelf-empty"><span>◷</span><div><strong>Kaldığın yer burada görünecek.</strong><p>Takip durumlarını güncellediğinde devam listen oluşur.</p></div></div>';
+}
+async function catalogPage(){
+ const type=document.body.dataset.catalog,items=await list(type),grid=$("[data-catalog-grid]");
+ const genres=[...new Set(items.flatMap(x=>x.genres||[]))].sort((a,b)=>a.localeCompare(b,"tr")),years=[...new Set(items.map(year).filter(Boolean))].sort().reverse();
+ $("[data-catalog-genre]").innerHTML='<option value="">Tüm türler</option>'+genres.map(x=>`<option>${esc(x)}</option>`).join("");
+ $("[data-catalog-year]").innerHTML='<option value="">Tüm yıllar</option>'+years.map(x=>`<option>${x}</option>`).join("");
+ const update=()=>{let a=items.filter(x=>[x.title,x.originalTitle,x.description,...(x.genres||[])].filter(Boolean).join(" ").toLocaleLowerCase("tr").includes($("[data-catalog-search]").value.toLocaleLowerCase("tr")));
+ const g=$("[data-catalog-genre]").value,y=$("[data-catalog-year]").value,s=$("[data-catalog-sort]").value;
+ if(g)a=a.filter(x=>(x.genres||[]).includes(g));if(y)a=a.filter(x=>year(x)===y);
+ a.sort((x,z)=>s==="newest"?String(z.releaseDate||"").localeCompare(String(x.releaseDate||"")):s==="rating"?Number(z.ratings?.tmdb||z.ratings?.anilist||z.userScore||0)-Number(x.ratings?.tmdb||x.ratings?.anilist||x.userScore||0):title(x).localeCompare(title(z),"tr"));
+ $("[data-catalog-count]").textContent=a.length+" KAYIT";cards(grid,a,type);};
+ ["[data-catalog-search]","[data-catalog-genre]","[data-catalog-year]","[data-catalog-sort]"].forEach(s=>$(s).addEventListener("input",update));update();
+}
+async function searchPage(){
+ const q=new URLSearchParams(location.search).get("q")||"";$("[data-search-query]").value=q;
+ const run=async()=>{const a=await search($("[data-search-query]").value,$("[data-search-type]").value);$("[data-search-count]").textContent=a.length+" sonuç";$("[data-search-results]").innerHTML=a.length?a.map(x=>card(x,x._type)).join(""):'<div class="empty-box"><h3>Sonuç bulunamadı.</h3><p>Arama kelimesini değiştir veya kategori filtresini kaldır.</p></div>';};
+ $("[data-search-query]").addEventListener("input",run);$("[data-search-type]").addEventListener("change",run);await run();
+}
+async function detail(){
+ const p=new URLSearchParams(location.search),type=p.get("type"),id=p.get("id"),root=$("[data-detail]");
+ if(!TYPES.includes(type)||!id){root.innerHTML='<div class="empty-box"><h3>İçerik bağlantısı geçersiz.</h3><a href="explore.html">Keşfe dön</a></div>';return;}
+ const item=await find(type,id);if(!item){root.innerHTML='<div class="empty-box"><h3>İçerik bulunamadı.</h3><a href="explore.html">Keşfe dön</a></div>';return;}
+ recent(type,item);const e=getEntry(type,id),img=poster(item);document.title=title(item)+" — Kayıt Defteri";
+ root.innerHTML=`<section class="detail-hero" ${item.backdrop?`style="--detail-backdrop:url('${esc(item.backdrop)}')"`:""}><div class="detail-cover">${img?`<img src="${esc(img)}" alt="${esc(title(item))} posteri">`:`<div class="poster-placeholder poster-${type}"><span>${esc(title(item).slice(0,1))}</span></div>`}</div><div class="detail-info"><p class="eyebrow">${LABELS[type].toLocaleUpperCase("tr")} / ARŞİV KAYDI</p><h1>${esc(title(item))}</h1>${item.originalTitle?`<p class="detail-original">${esc(item.originalTitle)}</p>`:""}<div class="detail-facts"><span>${esc(year(item)||"Yıl belirtilmedi")}</span>${item.runtime?`<span>${item.runtime} dk</span>`:""}${item.platforms?.length?`<span>${esc(item.platforms.join(" · "))}</span>`:""}</div><div class="chip-row">${(item.genres||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div><p class="detail-description">${esc(item.description||"Bu içerik için henüz açıklama eklenmemiş.")}</p><div class="rating-row">${Object.entries(item.ratings||{}).filter(([,v])=>v!=null).map(([k,v])=>`<span><b>${esc(v)}</b><small>${esc(k.toUpperCase())}</small></span>`).join("")}</div></div></section>
+ <section class="tracking-panel"><div class="tracking-heading"><div><p class="eyebrow">KİŞİSEL TAKİP</p><h2>Bu hikâyeyle aran nasıl?</h2></div><label class="favorite-toggle"><input type="checkbox" data-fav ${e.favorite?"checked":""}> ★ Favorilerimde</label></div>
+ <div class="tracking-grid"><label class="field"><span>Durum</span><select data-status>${statusOptions(type,e.status||"")}</select></label><label class="field"><span>Kişisel puanın (0–10)</span><input type="number" min="0" max="10" step=".5" data-rating value="${e.rating??""}"></label><label class="field"><span>Başlama tarihi</span><input type="date" data-start value="${e.startedAt||""}"></label><label class="field"><span>Tamamlama tarihi</span><input type="date" data-end value="${e.completedAt||""}"></label>
+ ${type==="games"?`<label class="field"><span>Oynama süresi (saat)</span><input type="number" min="0" step=".5" data-hours value="${(e.minutesPlayed||0)/60||""}"></label>`:""}
+ ${["series","anime"].includes(type)?`<label class="field"><span>Sezon</span><select data-season>${Array.from({length:Math.max(1,Number(item.seasonCount)||1)},(_,i)=>i+1).map(n=>`<option value="${n}" ${Number(e.currentSeason||1)===n?"selected":""}>Sezon ${n}</option>`).join("")}</select></label><label class="field"><span>Bu sezonda izlenen bölüm</span><input type="number" min="0" max="${item.episodes||99999}" data-episodes value="${e.seasons?.[e.currentSeason||1]||0}"></label>`:""}</div>
+ <label class="field note-field"><span>Kişisel notun</span><textarea rows="4" data-note placeholder="Bu içerik hakkında ne düşünüyorsun?">${esc(e.note||"")}</textarea></label>
+ <div class="tracking-actions"><button class="button button-primary" data-save>Kaydet</button><button class="button button-quiet" data-remove>Arşivimden kaldır</button><button class="button button-quiet" data-share>Bağlantıyı kopyala</button></div>
+ <div class="collection-add"><label class="field"><span>Koleksiyona ekle</span><select data-collection><option value="">Koleksiyon seç</option>${getStore().collections.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select></label><button class="button button-secondary" data-add-collection>Listeye ekle</button></div></section>`;
+ $("[data-save]",root).addEventListener("click",()=>{const s={...(e.seasons||{})},season=$("[data-season]",root)?.value;if(season)s[season]=Number($("[data-episodes]",root).value||0);const r=$("[data-rating]",root).value;updateEntry(type,item,{status:$("[data-status]",root).value,rating:r===""?null:Math.max(0,Math.min(10,Number(r))),favorite:$("[data-fav]",root).checked,startedAt:$("[data-start]",root).value,completedAt:$("[data-end]",root).value,note:$("[data-note]",root).value,minutesPlayed:Math.round(Number($("[data-hours]",root)?.value||0)*60),currentSeason:season||"",seasons:s,episodesWatched:Object.values(s).reduce((a,b)=>a+Number(b||0),0)});toast("Kişisel arşivin güncellendi.","success");});
+ $("[data-fav]",root).addEventListener("change",ev=>{updateEntry(type,item,{favorite:ev.target.checked});toast(ev.target.checked?"Favorilerine eklendi.":"Favorilerinden çıkarıldı.");});
+ $("[data-remove]",root).addEventListener("click",()=>{if(confirm("Kişisel takip kaydını kaldırmak istiyor musun?")){removeEntry(type,id);toast("Kayıt kaldırıldı.");location.reload();}});
+ $("[data-share]",root).addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href);toast("Bağlantı kopyalandı.");}catch{toast(location.href);}});
+ $("[data-add-collection]",root).addEventListener("click",()=>{const cid=$("[data-collection]",root).value;if(!cid)return toast("Önce koleksiyon seç.","error");addCollectionItem(cid,type,item);toast("Koleksiyona eklendi.");});
+}
+async function profilePage(){
+ const s=getStore(),f=$("[data-profile-form]");f.elements.displayName.value=s.profile.displayName||"";f.elements.bio.value=s.profile.bio||"";
+ f.addEventListener("submit",ev=>{ev.preventDefault();profile({displayName:f.elements.displayName.value,bio:f.elements.bio.value});toast("Profil kaydedildi.");});
+ $("[data-export]").addEventListener("click",()=>download("kayit-defteri-yedek.json",exportData()));
+ $("[data-import-file]").addEventListener("change",async ev=>{const file=ev.target.files?.[0];if(!file)return;try{importData(await file.text());toast("Yedek yüklendi.");location.reload();}catch(e){toast(e.message,"error");}});
+ const out=[];for(const e of Object.values(s.library)){const item=await find(e.type,e.itemId);if(item)out.push(card(item,e.type));}
+ $("[data-profile-library]").innerHTML=out.length?out.join(""):'<div class="empty-box"><h3>Arşivin henüz boş.</h3><p>İçerik detaylarından durum, puan ve not ekleyebilirsin.</p></div>';
+}
+async function stats(){
+ const e=Object.values(getLibrary()),g=t=>e.filter(x=>x.type===t),games=g("games"),movies=g("movies"),series=g("series"),anime=g("anime"),rated=e.filter(x=>x.rating!=null);
+ const s={"Tamamlanan oyun":games.filter(x=>x.status==="Tamamladım").length,"İzlenen film":movies.filter(x=>x.status==="İzledim").length,"Tamamlanan dizi":series.filter(x=>x.status==="Tamamladım").length,"Tamamlanan anime":anime.filter(x=>x.status==="Tamamladım").length,"Oynama süresi":games.reduce((n,x)=>n+(x.minutesPlayed||0),0)?(games.reduce((n,x)=>n+(x.minutesPlayed||0),0)/60).toFixed(1)+" saat":"—","İzlenen bölüm":[...series,...anime].reduce((n,x)=>n+(x.episodesWatched||0),0),"Ortalama puan":rated.length?(rated.reduce((n,x)=>n+x.rating,0)/rated.length).toFixed(1):"—"};
+ $("[data-stats-grid]").innerHTML=Object.entries(s).map(([k,v])=>`<div class="stat-card"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("");
+ const map={};for(const x of e){const item=await find(x.type,x.itemId);(item?.genres||[]).forEach(v=>map[v]=(map[v]||0)+1);}
+ const a=Object.entries(map).sort((x,y)=>y[1]-x[1]).slice(0,8),max=a[0]?.[1]||1;$("[data-genre-stats]").innerHTML=a.length?a.map(([n,v])=>`<div class="bar-row"><span>${esc(n)}</span><div><i style="width:${v/max*100}%"></i></div><b>${v}</b></div>`).join(""):'<p class="muted">Tür istatistikleri için arşivine içerik ekle.</p>';
+}
+async function collections(){
+ const root=$("[data-collections]"),form=$("[data-collection-form]");
+ async function render(){const a=getStore().collections;root.innerHTML=a.length?a.map(c=>`<article class="collection-card"><div class="collection-card-top"><span>KOLEKSİYON / ${c.items?.length||0}</span><button class="icon-button" data-delete-collection="${esc(c.id)}">×</button></div><h3>${esc(c.name)}</h3><p>${esc(c.description||"Açıklama yok.")}</p><small>${esc((c.items||[]).map(x=>x.itemId).join(" · ")||"İçerik eklenmedi")}</small></article>`).join(""):'<div class="empty-box"><h3>Henüz koleksiyon yok.</h3></div>';}
+ form.addEventListener("submit",ev=>{ev.preventDefault();if(createCollection(form.elements.name.value.trim(),form.elements.description.value.trim())){form.reset();toast("Koleksiyon oluşturuldu.");render();}else toast("Bu isimde koleksiyon var.","error");});
+ root.addEventListener("click",ev=>{const b=ev.target.closest("[data-delete-collection]");if(b&&confirm("Koleksiyonu silmek istiyor musun?")){deleteCollection(b.dataset.deleteCollection);render();}});await render();
+}
+async function calendar(){const data=await all(),items=TYPES.flatMap(t=>data[t].map(x=>({...x,_type:t}))).filter(x=>{const d=new Date(x.releaseDate||x.firstAirDate);return!isNaN(d)&&d>=new Date(new Date().toDateString());}).sort((a,b)=>String(a.releaseDate).localeCompare(String(b.releaseDate)));$("[data-calendar-list]").innerHTML=items.length?items.map(x=>`<div class="calendar-line"><time>${new Date(x.releaseDate||x.firstAirDate).toLocaleDateString("tr-TR")}</time><div><b>${esc(title(x))}</b><span>${LABELS[x._type]}</span></div></div>`).join(""):'<div class="empty-box"><h3>Takvim boş.</h3><p>Katalogdaki gelecek çıkış tarihleri burada görünür.</p></div>';}
+async function random(){const data=await all(),items=TYPES.flatMap(t=>data[t].map(item=>({type:t,item}))),pick=()=>{if(!items.length){$("[data-random-result]").innerHTML='<div class="empty-box">Önce kataloğa içerik ekle.</div>';return;}const x=items[Math.floor(Math.random()*items.length)];$("[data-random-result]").innerHTML=card(x.item,x.type);};$("[data-random-pick]").addEventListener("click",pick);pick();}
+shell();const handlers={home,catalog:catalogPage,search:searchPage,explore:searchPage,detail,profile:profilePage,statistics:stats,collections,calendar,random};if(handlers[page])handlers[page]().catch(e=>{console.error(e);toast("Sayfa yüklenemedi: "+e.message,"error");});
