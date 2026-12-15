@@ -715,10 +715,10 @@ async function searchTMDB() {
   if (sessionPassword && token) await saveEncryptedVault();
  } catch(error) { target.textContent = error.message; }
 }
-function renderIGDBStatus(kind,title,description,runUrl="") {
+function renderIGDBStatus(kind,title,description,runUrl="",trackingHref="") {
  const root = $("[data-igdb-status]");
  root.className = "admin-task-status" + (kind ? " is-"+kind : "");
- root.innerHTML = '<span class="admin-task-mark">'+(kind==="success"?"✓":kind==="error"?"!":"✳")+'</span><div><strong>'+escapeHTML(title)+'</strong><p>'+escapeHTML(description)+'</p>'+(runUrl?'<a class="admin-text-button" href="'+escapeHTML(runUrl)+'" target="_blank" rel="noopener">GitHub işlem ayrıntısı ↗</a>':"")+'</div>';
+ root.innerHTML = '<span class="admin-task-mark">'+(kind==="success"?"✓":kind==="error"?"!":"✳")+'</span><div><strong>'+escapeHTML(title)+'</strong><p>'+escapeHTML(description)+'</p>'+(trackingHref?'<a class="admin-added-link" href="'+escapeHTML(trackingHref)+'">İzleme/oynama tarihini ve puanını gir →</a>':'')+(runUrl?'<a class="admin-text-button" href="'+escapeHTML(runUrl)+'" target="_blank" rel="noopener">GitHub işlem ayrıntısı ↗</a>':'')+'</div>';
 }
 const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
 async function runIGDBImport(event) {
@@ -730,16 +730,16 @@ async function runIGDBImport(event) {
  button.disabled = true;
  button.textContent = "İşlem başlatılıyor…";
  const startedAt = Date.now();
- renderIGDBStatus("running","IGDB aktarımı başlatılıyor","Oyun araması güvenli GitHub Actions iş akışına gönderiliyor.");
+ renderIGDBStatus("running","IGDB aktarımı başlatılıyor","Oyun adı güvenli GitHub Actions iş akışına gönderiliyor.");
  try {
   await githubRequest("actions/workflows/import-igdb.yml/dispatches",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({ref:BRANCH,inputs:{query}})
   });
-  renderIGDBStatus("running","IGDB araması çalışıyor","“"+query+"” aranıyor. GitHub iş akışının tamamlanması bekleniyor.");
+  renderIGDBStatus("running","IGDB araması çalışıyor","“"+query+"” aranıyor; oyun bilgileri otomatik hazırlanıyor.");
   let run = null;
-  for (let attempt=0;attempt<36;attempt++) {
+  for (let attempt=0;attempt<40;attempt++) {
    await sleep(3000);
    const listData = await githubRequest("actions/workflows/import-igdb.yml/runs?branch="+BRANCH+"&event=workflow_dispatch&per_page=10");
    const runs = listData?.workflow_runs || [];
@@ -750,17 +750,27 @@ async function runIGDBImport(event) {
   igdbRunUrl = run.html_url || "";
   $("[data-igdb-history]").innerHTML = '<span>'+(run.conclusion==="success"?"✓":"!")+'</span><strong>'+escapeHTML(query)+'</strong><a href="'+escapeHTML(igdbRunUrl)+'" target="_blank" rel="noopener">İşlem #'+run.run_number+' ↗</a>';
   if (run.status!=="completed") {
-   renderIGDBStatus("running","İşlem hâlâ sürüyor","Aktarım arka planda devam ediyor. GitHub Actions sayfasından durumu takip edebilirsin.",igdbRunUrl);
+   renderIGDBStatus("running","İşlem hâlâ sürüyor","Aktarım arka planda devam ediyor. GitHub Actions sayfasından takip edebilirsin.",igdbRunUrl);
    return;
   }
   if (run.conclusion!=="success") {
-   renderIGDBStatus("error","IGDB aktarımı başarısız","Eşleşme bulunamamış olabilir veya Twitch/IGDB Secret ya da Actions izni eksik. Ayrıntılar GitHub Actions kaydında.",igdbRunUrl);
+   renderIGDBStatus("error","IGDB aktarımı başarısız","Oyun bulunamamış olabilir veya Twitch Secrets / Actions izni eksik. Ayrıntıları GitHub Actions kaydında görebilirsin.",igdbRunUrl);
    return;
   }
-  await sleep(1800);
+  await sleep(2500);
   await loadAllData();
-  renderIGDBStatus("success","IGDB aktarımı tamamlandı","“"+query+"” için iş akışı başarıyla bitti. Katalog yenilendi; aynı kayıt daha önce varsa ikinci kez eklenmedi.",igdbRunUrl);
-  adminToast("IGDB oyun aktarımı tamamlandı.","success");
+  const normal = value=>String(value||"").toLocaleLowerCase("tr").replace(/[^a-z0-9ğüşöçıİĞÜŞÖÇ]+/g,"").replace(/ı/g,"i");
+  const imported = catalogs.games.find(item=>
+   item.source?.provider==="igdb" &&
+   (normal(item.source?.query)===normal(query) || normal(item.title)===normal(query))
+  );
+  if (imported) {
+   renderIGDBStatus("success","Oyun arşive eklendi","IGDB; poster, açıklama, türler, platformlar, şirketler, görseller ve kaynak puanlarını otomatik doldurdu.",igdbRunUrl,trackingUrl(imported));
+   adminToast("Oyun bilgileri arşive eklendi.","success");
+  } else {
+   renderIGDBStatus("success","IGDB işlemi tamamlandı","İş akışı başarıyla bitti. Katalog sayfasını yenileyerek yeni oyunu kontrol et.",igdbRunUrl);
+   adminToast("IGDB iş akışı tamamlandı.","success");
+  }
  } catch(error) {
   renderIGDBStatus("error","Aktarım başlatılamadı",error.message);
   adminToast(error.message,"error");
