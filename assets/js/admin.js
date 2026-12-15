@@ -122,4 +122,72 @@ function init(){
  $("[data-save-file]").addEventListener("click",async()=>{const path=$("[data-file-select]").value,value=$("[data-file-editor]").value;try{JSON.parse(value);await write(path,value,`data: update ${path}`);toast("Dosya kaydedildi.","success");await refresh();}catch(e){toast(e.message,"error");}});
  $("[data-download-file]").addEventListener("click",()=>download($("[data-file-select]").value,$("[data-file-editor]").value));
 }
-init();
+const ADMIN_PASSWORD_SALT = "boeatRJhIflU9YbFasr3HQ==";
+const ADMIN_PASSWORD_HASH = "T4VF1M+jJ9ttumtWonSKBs5+ibrKMx14W5Q6ZtVu9tk=";
+const ADMIN_PASSWORD_ITERATIONS = 310000;
+
+async function verifyAdminPassword(value) {
+ const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(value), "PBKDF2", false, ["deriveBits"]);
+ const salt = Uint8Array.from(atob(ADMIN_PASSWORD_SALT), character => character.charCodeAt(0));
+ const bits = await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:ADMIN_PASSWORD_ITERATIONS,hash:"SHA-256"},key,256);
+ const bytes = new Uint8Array(bits);
+ let binary = "";
+ bytes.forEach(byte => binary += String.fromCharCode(byte));
+ return btoa(binary) === ADMIN_PASSWORD_HASH;
+}
+function setupPasswordGate() {
+ const login = $("[data-admin-login]");
+ const form = $("[data-admin-login-form]");
+ const workspace = $("[data-admin-workspace]");
+ const input = $("[data-admin-password]");
+ const submit = $("[data-admin-unlock]");
+ const message = $("[data-admin-login-message]");
+ const lock = $("[data-admin-lock]");
+ let failures = 0;
+ let blockedUntil = 0;
+
+ form.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (Date.now() < blockedUntil) {
+   message.textContent = "Çok fazla hatalı deneme. Biraz bekleyip tekrar dene.";
+   return;
+  }
+  submit.disabled = true;
+  message.textContent = "Parola doğrulanıyor…";
+  try {
+   if (!await verifyAdminPassword(input.value)) {
+    failures += 1;
+    if (failures >= 5) {
+     failures = 0;
+     blockedUntil = Date.now() + 30000;
+     message.textContent = "Çok fazla hatalı deneme. 30 saniye sonra tekrar dene.";
+    } else {
+     message.textContent = "Parola doğru değil. Tekrar dene.";
+    }
+    return;
+   }
+   failures = 0;
+   login.hidden = true;
+   workspace.hidden = false;
+   lock.hidden = false;
+   message.textContent = "";
+   init();
+  } catch (error) {
+   message.textContent = "Parola doğrulanamadı. Güncel bir HTTPS tarayıcısı kullan.";
+  } finally {
+   input.value = "";
+   submit.disabled = false;
+  }
+ });
+ lock.addEventListener("click", () => {
+  disconnect();
+  workspace.hidden = true;
+  login.hidden = false;
+  lock.hidden = true;
+  form.reset();
+  message.textContent = "Panel kilitlendi. Yeniden giriş yapabilirsin.";
+  input.focus();
+ });
+ input.focus({preventScroll:true});
+}
+setupPasswordGate();
