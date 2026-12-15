@@ -1,5 +1,49 @@
 {
   "schemaVersion": 1,
   "updatedAt": null,
-  "items": []
+  "items": [
+    {
+      "id": "movies-yildizlararasi-mxp6zlav",
+      "type": "movies",
+      "title": "Yıldızlararası",
+      "originalTitle": "",
+      "releaseDate": "",
+      "poster": "",
+      "backdrop": "",
+      "trailer": "",
+      "genres": [],
+      "platforms": [],
+      "runtime": null,
+      "episodes": null,
+      "seasonCount": null,
+      "developer": [],
+      "publisher": [],
+      "director": "",
+      "cast": [],
+      "description": "",
+      "source": {
+        "provider": "manual",
+        "id": ""
+      },
+      "ratings": {},
+      "manualFields": [
+        "title",
+        "originalTitle",
+        "releaseDate",
+        "poster",
+        "backdrop",
+        "trailer",
+        "genres",
+        "platforms",
+        "runtime",
+        "episodes",
+        "seasonCount",
+        "developer",
+        "publisher",
+        "director",
+        "cast",
+        "description"
+      ]
+    }
+  ]
 }
