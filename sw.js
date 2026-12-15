@@ -1,0 +1,5 @@
+const CACHE="kayit-defteri-v1";
+const SHELL=["./","./index.html","./games.html","./movies.html","./series.html","./anime.html","./search.html","./explore.html","./assets/css/site.css","./assets/js/main.js","./assets/js/core/catalog.js","./assets/js/core/storage.js","./assets/js/core/render.js","./assets/js/core/utils.js","./data/games.json","./data/movies.json","./data/series.json","./data/anime.json"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!=="GET"||u.origin!==self.location.origin)return;e.respondWith(fetch(r).then(response=>{if(response.ok)caches.open(CACHE).then(c=>c.put(r,response.clone()));return response;}).catch(()=>caches.match(r).then(c=>c||Response.error())));});

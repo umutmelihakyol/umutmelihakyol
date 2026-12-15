@@ -1,0 +1,32 @@
+{
+  "sections": [
+    {
+      "id": "games",
+      "type": "games",
+      "title": "Oyun arşivi",
+      "limit": 6,
+      "visible": true
+    },
+    {
+      "id": "movies",
+      "type": "movies",
+      "title": "Film arşivi",
+      "limit": 6,
+      "visible": true
+    },
+    {
+      "id": "series",
+      "type": "series",
+      "title": "Dizi arşivi",
+      "limit": 6,
+      "visible": true
+    },
+    {
+      "id": "anime",
+      "type": "anime",
+      "title": "Anime arşivi",
+      "limit": 6,
+      "visible": true
+    }
+  ]
+}
