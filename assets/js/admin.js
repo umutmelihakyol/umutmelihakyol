@@ -539,8 +539,8 @@ async function saveImportedRecord(item) {
  $("[data-nav-catalog-count]").textContent = String(getAllRecords().length);
  return { item, duplicate:false };
 }
-async function importAndLink(item, button, providerLabel) {
- const original = button.textContent;
+async function importAndLink(item, button, providerLabel, originalLabel="Arşive ekle →") {
+ const original = originalLabel;
  button.disabled = true;
  button.textContent = "Kaydediliyor…";
  try {
@@ -709,7 +709,7 @@ async function searchTMDB() {
    button.disabled=true;button.textContent="Detaylar alınıyor…";
    try {
     const detail=await fetchTMDBDetails(source.id,type);
-    await importAndLink(tmdbRecord(detail,type),button,"TMDB");
+    await importAndLink(tmdbRecord(detail,type),button,"TMDB",original);
    } catch(error) { button.disabled=false;button.textContent=original;adminToast(error.message,"error"); }
   }));
   if (sessionPassword && token) await saveEncryptedVault();
