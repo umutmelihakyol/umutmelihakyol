@@ -649,6 +649,10 @@ function tmdbRecord(detail,type) {
  const directors = movie ? crew.filter(person=>person.job==="Director").map(person=>person.name) : (detail.created_by || []).map(person=>person.name);
  const writers = movie ? crew.filter(person=>["Writer","Screenplay","Story"].includes(person.job)).map(person=>person.name) : crew.filter(person=>(person.jobs||[]).some(job=>/writer|screenplay|story/i.test(job.job))).map(person=>person.name);
  const companies = (detail.production_companies || []).map(company=>company.name).filter(Boolean);
+ const imageData = detail.images || {};
+ const posters = (imageData.posters || []).slice(0,8).map(image=>"https://image.tmdb.org/t/p/w500"+image.file_path);
+ const backdrops = (imageData.backdrops || []).slice(0,8).map(image=>"https://image.tmdb.org/t/p/w1280"+image.file_path);
+ const logos = (imageData.logos || []).slice(0,5).map(image=>"https://image.tmdb.org/t/p/w500"+image.file_path);
  const networks = (detail.networks || []).map(network=>network.name).filter(Boolean);
  const movieCertification = (detail.release_dates?.results || []).filter(region=>["US","TR"].includes(region.iso_3166_1)).flatMap(region=>region.release_dates || []).map(item=>item.certification).find(Boolean) || "";
  const tvCertification = (detail.content_ratings?.results || []).filter(region=>["US","TR"].includes(region.iso_3166_1)).map(region=>region.rating).find(Boolean) || "";
