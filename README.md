@@ -30,7 +30,7 @@ Site GitHub Pages üzerinden derlemesiz olarak yayınlanır. Yerel geliştirme i
 4. Tokenı admin paneline yapıştırıp bağlan. Panel GitHub kullanıcı adını ve depoda yazma iznini doğrular.
 5. Token sayfa belleğinde tutulur; LocalStorage'a veya repoya kaydedilmez. Sayfayı kapatınca kaybolur. İşin bitince bağlantıyı kes.
 
-Yönetim parolası ekranı PBKDF2 tabanlı istemci tarafı bir giriş kapısıdır; GitHub Pages statik olduğu için bu ekran tek başına gerçek sunucu taraflı kimlik doğrulama sayılmaz ve kaynak kodu inceleyebilen biri tarafından aşılabilir. Gerçek erişim kontrolü için Cloudflare Access gibi bir edge-auth katmanı gerekir. Admin paneli ayrıca sunucu taraflı OAuth kullanmaz; GitHub Pages backend çalıştırmadığı için tokenı tarayıcıdan tamamen gizlemek mümkün değildir. Sadece bu depoya sınırlandırılmış, kısa ömürlü token kullan ve başka kullanıcılarla paylaşma.
+Yönetim parolası ekranı PBKDF2 tabanlı istemci tarafı bir giriş kapısıdır; GitHub Pages statik olduğu için bu ekran tek başına gerçek sunucu taraflı kimlik doğrulama sayılmaz ve kaynak kodu inceleyebilen biri tarafından aşılabilir. Gerçek erişim kontrolü için Cloudflare Access gibi bir edge-auth katmanı gerekir. Parola doğrulaması Web Crypto PBKDF2-SHA256 ile 310.000 tur kullanır; parola değiştirileceğinde `assets/js/admin.js` içindeki `ADMIN_PASSWORD_SALT` ve `ADMIN_PASSWORD_HASH` değerleri yeni parola için yeniden üretilmelidir. Düz metin parolayı depoya ekleme. Admin paneli ayrıca sunucu taraflı OAuth kullanmaz; GitHub Pages backend çalıştırmadığı için tokenı tarayıcıdan tamamen gizlemek mümkün değildir. Sadece bu depoya sınırlandırılmış, kısa ömürlü token kullan ve başka kullanıcılarla paylaşma.
 
 ### API aktarımı
 
