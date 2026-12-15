@@ -127,6 +127,12 @@ const ADMIN_PASSWORD_HASH = "T4VF1M+jJ9ttumtWonSKBs5+ibrKMx14W5Q6ZtVu9tk=";
 const ADMIN_PASSWORD_ITERATIONS = 310000;
 
 async function verifyAdminPassword(value) {
+ if (!globalThis.isSecureContext || !globalThis.crypto?.subtle) {
+  const secureUrl = new URL(location.href);
+  secureUrl.protocol = "https:";
+  location.replace(secureUrl.href);
+  throw Error("Güvenli HTTPS bağlantısına yönlendiriliyorsun.");
+ }
  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(value), "PBKDF2", false, ["deriveBits"]);
  const salt = Uint8Array.from(atob(ADMIN_PASSWORD_SALT), character => character.charCodeAt(0));
  const bits = await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:ADMIN_PASSWORD_ITERATIONS,hash:"SHA-256"},key,256);
@@ -145,6 +151,7 @@ function setupPasswordGate() {
  const lock = $("[data-admin-lock]");
  let failures = 0;
  let blockedUntil = 0;
+ let adminInitialized = false;
 
  form.addEventListener("submit", async event => {
   event.preventDefault();
@@ -171,9 +178,9 @@ function setupPasswordGate() {
    workspace.hidden = false;
    lock.hidden = false;
    message.textContent = "";
-   init();
+   if (!adminInitialized) { init(); adminInitialized = true; }
   } catch (error) {
-   message.textContent = "Parola doğrulanamadı. Güncel bir HTTPS tarayıcısı kullan.";
+   message.textContent = error?.message || "Parola doğrulanamadı. HTTPS üzerinden tekrar dene.";
   } finally {
    input.value = "";
    submit.disabled = false;
