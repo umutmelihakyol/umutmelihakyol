@@ -1,51 +1,73 @@
 # Kayıt Defteri
 
-Oyun, film, dizi ve anime içeriklerini kişisel bir arşivde keşfetmek, kaydetmek ve takip etmek için geliştirilen statik web platformu.
+Oyun, film, dizi ve anime içeriklerini keşfetmek, arşivlemek, izleme/oynama durumlarını kaydetmek ve kişisel istatistiklerini görmek için hazırlanmış statik eğlence platformu.
 
-**Hedef mimari:** GitHub Pages + HTML5 + CSS3 + Vanilla JavaScript (ES Modules) + JSON. Harici veritabanı kullanılmaz.
+**Canlı site:** https://umutmelihakyol.github.io/umutmelihakyol/
 
-## Proje durumu
+**Teknoloji:** HTML5, CSS3, Vanilla JavaScript (ES Modules), JSON, GitHub REST API, GitHub Actions ve GitHub Pages. Harici veritabanı, framework, Node.js, npm veya build adımı kullanılmaz.
 
-- [x] Aşama 1 — Mevcut depo analizi ve statik mimari kararı
-- [x] Aşama 2 — Marka dili, ana sayfa ve kategori sayfalarının ilk tasarım temeli
-- [ ] Aşama 3 — JSON katalogları ve veri erişim katmanı
-- [ ] Aşama 4 — TMDB, AniList ve IGDB veri aktarımı
-- [ ] Aşama 5 — GitHub tabanlı yönetim paneli
-- [ ] Aşama 6 — LocalStorage kişisel arşiv, takip ve istatistikler
-- [ ] Aşama 7 — Keşif, koleksiyon ve takvim özellikleri
-- [ ] Aşama 8 — Test ve erişilebilirlik kontrolleri
-- [ ] Aşama 9 — GitHub Pages yayın doğrulaması
+## Mevcut özellikler
 
-## Başlangıç
+- Koyu/açık tema ve responsive navigasyon.
+- Oyun, film, dizi ve anime katalogları; kategoriye göre arama, tür/yıl filtresi ve sıralama.
+- İçerik detay görünümü; durum, kişisel puan, not, tarihler, favori, oyun süresi ve sezon bazlı bölüm ilerlemesi.
+- LocalStorage kişisel profil, koleksiyonlar, son görüntülenenler, rastgele seçim, yayın takvimi ve istatistikler.
+- Kişisel verileri JSON olarak dışa ve içe aktarma.
+- Admin panelinde içerik ekleme/düzenleme/silme, JSON dosyalarını okuma/düzenleme, ana sayfa bölümleri ve site ayarları.
+- AniList anime arama, TMDB film/dizi arama ve IGDB için GitHub Actions aktarım iş akışı.
+- PWA manifest ve temel service worker önbelleği.
+- HTML/yerel bağlantı/JSON ve Python betik doğrulaması yapan GitHub Actions CI.
 
-Bu sürüm derleme gerektirmez. Depoyu klonladıktan sonra `index.html` dosyasını açabilir veya klasörü statik bir yerel sunucu üzerinden sunabilirsin. Site GitHub Pages üzerinde kök dizinden yayınlanacak şekilde hazırlanır.
+## Kullanım
 
-## Klasörler
+Site GitHub Pages üzerinden derlemesiz olarak yayınlanır. Yerel geliştirme için herhangi bir statik dosya sunucusu kullanılabilir; ES Modules nedeniyle dosyaları doğrudan `file://` üzerinden açmak yerine HTTP(S) üzerinden sunmak gerekir.
 
-- `assets/css/` — ortak tasarım sistemi
-- `assets/js/` — Vanilla JavaScript uygulama kodu
-- `assets/icons/` — marka ve arayüz ikonları
-- `data/` — herkese açık katalog JSON dosyaları (Aşama 3'te eklenecek)
-- `content/` — site metinleri ve sayfa içerikleri
+### Admin paneli
 
-## Veri ve güvenlik ilkeleri
+1. [Yönetim panelini](https://umutmelihakyol.github.io/umutmelihakyol/admin/) aç.
+2. GitHub'da bu depoya özel bir *fine-grained personal access token* oluştur.
+3. Yalnızca `umutmelihakyol/umutmelihakyol` deposunu seç; `Contents: Read and write` izni ver.
+4. Tokenı admin paneline yapıştırıp bağlan. Panel GitHub kullanıcı adını ve depoda yazma iznini doğrular.
+5. Token sayfa belleğinde tutulur; LocalStorage'a veya repoya kaydedilmez. Sayfayı kapatınca kaybolur. İşin bitince bağlantıyı kes.
 
-- Katalog verileri GitHub deposunda JSON olarak saklanır.
-- Kişisel takip, puan, not ve koleksiyon verileri yalnızca kullanıcının tarayıcısındaki LocalStorage alanında tutulur.
-- Kişisel veriler açık kullanıcı onayı olmadan depoya gönderilmez.
-- GitHub Pages üzerinde sunucu kodu çalıştırılmaz. Bu nedenle gizli API anahtarları tarayıcıya konulmaz.
-- IGDB gibi sunucu tarafı kimlik doğrulaması gerektiren sağlayıcılar için anahtarları GitHub Actions Secrets içinde tutan kontrollü veri içe aktarma akışı kullanılacaktır.
-- GitHub dosyalarına yazma yetkisi, herkese açık JavaScript'e gömülmüş bir Personal Access Token ile verilmez.
-- Bu statik sürüm gerçek kullanıcı hesapları veya ortak kullanıcı veritabanı sunduğunu iddia etmez.
+Admin paneli bir sunucu tarafı OAuth sistemi değildir. GitHub Pages backend çalıştırmadığı için tokenı tarayıcıdan tamamen gizlemek mümkün değildir. Sadece bu depoya sınırlandırılmış, kısa ömürlü token kullan ve başka kullanıcılarla paylaşma.
 
-## Tasarım
+### API aktarımı
 
-Koyu tema varsayılandır. Tema tercihi tarayıcıda saklanır. Arayüz klavye erişimini, azaltılmış hareket tercihini ve mobil ekranları dikkate alır.
+- **AniList:** Admin > API aktarımı bölümünde anime ara; seçtiğin kaydı forma aktar, kontrol et ve kaydet.
+- **TMDB:** Admin > API aktarımı bölümüne TMDB Read Access Token gir; film veya dizi ara, önizle ve forma aktar. Token sayfa belleğinde kalır, depoya yazılmaz.
+- **IGDB:** Depo ayarlarından Actions secrets bölümüne `TWITCH_CLIENT_ID` ve `TWITCH_CLIENT_SECRET` ekle. Sonra Actions > Import game from IGDB iş akışını `workflow_dispatch` ile çalıştırıp oyun adını gir. İş akışı `data/games.json` dosyasına yeni kaydı ekler ve commit eder. IGDB anahtarı tarayıcıya gönderilmez.
 
-## Katkı ve geliştirme
+Dış kaynaklardan gelen kayıtları kaydetmeden önce düzenle. Kaynak kullanımı, atıf ve görsel hakları ilgili sağlayıcının şartlarına tabidir.
 
-Geliştirmeler önce açıklayıcı isimli ayrı dallarda yapılır. Mevcut dosyalar incelenmeden silinmez veya üzerine yazılmaz. Her aşama sonunda değişiklikler, test durumu ve bilinen eksikler kaydedilir.
+## Veri modeli
 
-## Lisans ve içerik kaynakları
+- `data/games.json`, `movies.json`, `series.json`, `anime.json`: herkese açık katalog kayıtları.
+- `data/homepage.json`: ana sayfa raflarının başlığı, sırası, görünürlüğü ve kayıt sayısı.
+- `data/settings.json`: site adı, açıklama, tema ve vurgu rengi.
+- `data/genres.json`: ortak tür sözlüğü.
+- Kişisel profil, takip, puan, not, favori, bölüm ilerlemesi ve koleksiyonlar: yalnızca tarayıcı LocalStorage.
 
-API sağlayıcılarının kullanım şartları, atıf kuralları ve görsel lisansları entegrasyon aşamasında dikkate alınacaktır. Kişisel kullanım veya herkese açık katalog için sağlayıcıların marka ve içerik hakları otomatik olarak devredilmiş sayılmaz.
+LocalStorage cihazlar arasında senkronize olmaz. Tarayıcı verisi silinirse yedek alınmamış kişisel kayıtlar kaybolur. JSON yedek dosyanı güvenli bir yerde sakla. Siteye çevrimiçi kullanıcı hesabı sunulmaz.
+
+## Geliştirme
+
+- Ana dal: `main`
+- Statik doğrulama: `python3 scripts/validate_site.py`
+- Python iş akışı sözdizimi: `python3 -m py_compile scripts/*.py`
+- GitHub Actions CI, HTML sayfalarını, yerel varlık bağlantılarını, JSON dosyalarını ve Python betiklerini kontrol eder.
+- `main` dalına commit/merge yapıldığında `.github/workflows/pages.yml` GitHub Pages yayını oluşturur.
+
+Geliştirme dalları ve pull request kullan. Ana dala doğrudan ve denetimsiz değişiklik yapma.
+
+## Bilinen sınırlar
+
+- Sunucu veya veritabanı olmadığı için gerçek çevrimiçi kullanıcı hesabı, sunucu tarafı OAuth ve cihazlar arası senkronizasyon yoktur.
+- Admin GitHub erişimi, kullanıcı tarafından sağlanan repo-sınırlı token ile bu tarayıcı oturumunda çalışır; bunu backend OAuth olarak değerlendirme.
+- TMDB ve AniList arama/aktarım akışları yönetim panelindedir. IGDB içe aktarma GitHub Actions ile yapılır.
+- Takvim yalnızca katalogda kayıtlı tarihlere dayanır. Otomatik canlı yayın takvimi veya kişiselleştirilmiş öneri motoru mevcut değildir.
+- Dizi/anime ilerlemesi sezon toplamları düzeyindedir; tek tek bölüm başına ayrıntılı günlük henüz bulunmaz.
+
+## Kaynaklar ve haklar
+
+TMDB, IGDB, AniList ve ilgili görsel sağlayıcılarının API kullanım şartları, atıf ve marka/görsel hakları gözetilmelidir. Sağlayıcıların içerik ve görsel verileri projeye otomatik olarak devredilmiş sayılmaz.

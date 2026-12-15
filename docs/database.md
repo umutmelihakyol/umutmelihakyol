@@ -1,31 +1,34 @@
-# Veri modeli — Veritabanı kullanılmaz
+# Veri modeli — Veritabanı yok
 
-Bu proje bir veritabanı kullanmaz. Bu dosya eski veritabanı taslağının yerine, JSON kataloglarının ve tarayıcıdaki kişisel arşivin sorumluluk sınırlarını açıklar.
+Bu projede harici veya yerel veritabanı kullanılmaz. Katalog GitHub deposundaki JSON dosyalarında, kullanıcıya özel veriler ise tarayıcı LocalStorage alanında saklanır.
 
-## Katalog JSON
+## Katalog JSON dosyaları
 
-| Dosya | İçerik |
+| Dosya | Sorumluluk |
 | --- | --- |
-| `data/games.json` | Oyun kayıtları |
-| `data/movies.json` | Film kayıtları |
-| `data/series.json` | Dizi kayıtları |
-| `data/anime.json` | Anime kayıtları |
+| `data/games.json` | Oyun kataloğu |
+| `data/movies.json` | Film kataloğu |
+| `data/series.json` | Dizi kataloğu |
+| `data/anime.json` | Anime kataloğu |
 | `data/genres.json` | Ortak tür sözlüğü |
-| `data/settings.json` | Genel site ayarları |
+| `data/settings.json` | Site adı ve görünüm ayarları |
 | `data/homepage.json` | Ana sayfa bölümleri |
 
-Her içerik kalıcı ve benzersiz bir `id` taşır. Dış API kimlikleri ayrı alanlarda tutulur. API'den gelen değerler ile yönetici tarafından kilitlenen/elle düzenlenen değerler birbirinden ayrılır.
+Tür katalogları `schemaVersion`, `updatedAt` ve `items` alanlarını taşır. Her kayıt benzersiz ve kalıcı `id` taşır. Dış API kimlikleri `source.provider` ve `source.id` içinde saklanır. API kaynak verisi ile elle düzenlenen alanlar `manualFields` sayesinde ayrı tutulabilir.
 
-## Kişisel LocalStorage
+## LocalStorage kişisel veri
 
-Kişisel veri şeması uygulama tarafından sürümlendirilir. İçerik durumu, kullanıcı puanı, notlar, başlama/tamamlama tarihleri, bölüm ilerlemesi, oyun süresi, favoriler ve koleksiyonlar kullanıcının tarayıcısında tutulur.
+Anahtar: `kayit-defteri-data`
 
-Katalog kimliğiyle kişisel takip kaydı birbirinden ayrıdır. Katalog güncellemeleri kullanıcının kişisel kayıtlarını ezmez.
+| Alan | İçerik |
+| --- | --- |
+| `profile` | Görünen ad ve kısa açıklama |
+| `library` | Her içerik için durum, favori, puan, not, tarihler ve ilerleme |
+| `collections` | Kullanıcının özel listeleri ve içerik kimlikleri |
+| `recent` | Son görüntülenen içerikler |
 
-## Yedekleme
+Oyun süresi dakika olarak kaydedilir. Dizi ve anime ilerlemesi sezon bazında bölüm sayısı olarak tutulur. Kişisel kayıtlar herkese açık JSON dosyalarına gönderilmez.
 
-Kullanıcı kendi kişisel arşivini JSON olarak dışa aktarabilir. İçe aktarmada şema sürümü ve veri yapısı doğrulanır. Geçersiz yedek içeriği mevcut verilerin üzerine yazmaz.
+## Yedekleme ve gizlilik
 
-## Güvenlik
-
-Kişisel veriler herkese açık katalog klasörüne yazılmaz. Tarayıcı LocalStorage alanı aynı cihazdaki diğer yerel kullanıcılar için güçlü şifreleme veya hesap tabanlı gizlilik sağlamaz. Hassas veriler burada tutulmamalıdır.
+JSON yedeği kullanıcı tarafından oluşturulur ve geri yüklenir. İçe aktarmada sürüm ve temel şema doğrulanır. LocalStorage şifreli veya hesap korumalı bir kasa değildir; aynı tarayıcı profilini kullanan başka kişiler bu verileri görebilir. Tarayıcı verisi silinirse yedek alınmamış bilgiler kaybolabilir.

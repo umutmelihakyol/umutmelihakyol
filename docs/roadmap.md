@@ -2,29 +2,33 @@
 
 | Aşama | Kapsam | Durum |
 | --- | --- | --- |
-| 1 | Mevcut depo analizi ve statik mimari kararı | Tamamlandı |
-| 2 | Marka kimliği, navigasyon, ana sayfa ve kategori tasarımı | İlk temel tamamlandı |
-| 3 | JSON katalogları, kimlik standardı ve okuma/doğrulama katmanı | Bekliyor |
-| 4 | TMDB, AniList ve IGDB veri aktarımı | Bekliyor |
-| 5 | Güvenli GitHub tabanlı yönetim ve dosya düzenleme | Bekliyor |
-| 6 | LocalStorage takip, koleksiyon, profil ve istatistikler | Bekliyor |
-| 7 | Keşif, öneri ve yayın takvimi | Bekliyor |
-| 8 | Mobil, erişilebilirlik, performans ve işlev testleri | Bekliyor |
-| 9 | GitHub Pages dağıtım ve yayın doğrulaması | Bekliyor |
+| 1 | Mevcut depo analizi ve statik mimari | Tamamlandı |
+| 2 | Marka kimliği, ana sayfa ve sayfa tasarımı | Tamamlandı |
+| 3 | JSON katalogları ve veri erişim katmanı | Tamamlandı |
+| 4 | TMDB, AniList ve IGDB aktarım akışları | İlk sürüm tamamlandı |
+| 5 | GitHub JSON yönetim paneli | İlk sürüm tamamlandı |
+| 6 | LocalStorage takip, profil, koleksiyon ve istatistikler | İlk sürüm tamamlandı |
+| 7 | Keşfet, arama, rastgele seçim ve takvim | İlk sürüm tamamlandı |
+| 8 | Statik doğrulama ve Python iş akışı kontrolleri | CI'da başarılı |
+| 9 | GitHub Pages yayın | Deploy başarılı |
 
-## Aşama 1 — Tamamlandı
+## Tamamlanan ilk sürüm
 
-- Mevcut depo ve kaynak dosyaları incelendi.
-- Önceki Next.js/Supabase planının yeni kurallarla çeliştiği belirlendi.
-- Veritabanı kullanmayan statik mimariye geçiş kararı verildi.
-- GitHub Pages üzerinde gerçek sunucu tarafı OAuth ve gizli anahtar kullanımının mümkün olmadığı kaydedildi.
+- Statik HTML/CSS/Vanilla JavaScript mimarisi; Node/npm/framework/veritabanı yok.
+- Dört katalog JSON dosyası ve global arama/filtreleme.
+- Kategori ve detay ekranları.
+- LocalStorage kişisel arşiv; durumlar, puan, not, favori, tarihler, oyun süresi ve sezon ilerlemesi.
+- Profil ve JSON yedekleme; koleksiyonlar; kişisel istatistikler.
+- Admin panelinde içerik CRUD, JSON düzenleme, ana sayfa ve site ayarları.
+- AniList ve TMDB arama/önizleme; IGDB Actions içe aktarma.
+- GitHub Actions statik doğrulama ve GitHub Pages dağıtımı.
+- Temel PWA manifest/service worker ve 404 sayfası.
 
-## Aşama 2 — İlk temel tamamlandı
+## Bilinen sınırlar ve sonraki geliştirmeler
 
-- Marka kimliği ve koyu/açık tema
-- Ana sayfa ve dört kategori sayfası
-- İçerik detay görünümü için sayfa iskeleti
-- Mobil navigasyon
-- Özel 404 sayfası ve erişilebilir temel davranışlar
-
-Katalog JSON'ları, gerçek içerik kartları, dinamik detay verisi ve yönetim ekranı henüz bu aşamanın kapsamı dışında.
+- GitHub Pages sunucu taraflı OAuth sunmaz. Admin mevcut ilk sürümde depo-sınırlı fine-grained tokenı sayfa belleğinde kullanır. Çok kullanıcılı/güvenli OAuth için backend veya güvenli token aracısı gerekir.
+- TMDB, AniList ve IGDB sırları kullanıcı tarafından yapılandırılmalıdır. IGDB için Actions Secrets; TMDB tokenı admin sayfasına geçici olarak verilir.
+- Kişisel kayıtlar cihazlar arası eşitlenmez.
+- Sezon ve bölüm ilerlemesi sezonda izlenen toplam bölüm sayısıdır; tek tek bölüm günlük kaydı sonraki sürüme kalmıştır.
+- Gelişmiş kişiselleştirilmiş öneri algoritması, ayrıntılı bölüm takvimi, oyuncu/yönetmen/stüdyo filtreleri ve görsel galeri/fragman embed deneyimi sonraki geliştirme alanlarıdır.
+- Otomatik testler statik dosya, yerel bağlantı, JSON ve Python syntax kontrolleridir; farklı ekranlarda gerçek cihaz testleri ayrıca yapılmalıdır.
