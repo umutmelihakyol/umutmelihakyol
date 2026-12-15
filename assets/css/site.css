@@ -434,3 +434,257 @@ h1 em, h2 em { color: var(--accent); font-family: Georgia, "Times New Roman", se
  .admin-login { min-height:calc(100vh - 190px); padding:34px 0; }
  .admin-login-card { padding:24px 20px; }
 }
+
+
+/* Full-width catalogue layout — 2026 refresh */
+:root {
+ --page-width: 1840px;
+ --gutter: clamp(16px, 2.4vw, 42px);
+}
+
+/* Let the actual content, not the page margins, use the available screen. */
+.page-shell,
+.nav-wrap {
+ width: min(100% - (var(--gutter) * 2), var(--page-width));
+ max-width: var(--page-width);
+}
+.catalog-page {
+ width: min(100% - (var(--gutter) * 2), var(--page-width));
+ min-height: calc(100vh - 190px);
+ padding-top: 22px;
+ padding-bottom: 78px;
+}
+.catalog-hero {
+ min-height: 250px;
+ margin-top: 22px;
+ padding: clamp(30px, 4vw, 58px);
+}
+.catalog-hero h1 {
+ margin: 18px 0 12px;
+ font-size: clamp(54px, 6.2vw, 88px);
+}
+.catalog-lede { max-width: 620px; font-size: 14px; }
+.catalog-glyph { right: 8%; font-size: clamp(130px, 15vw, 190px); }
+
+/* One generous row: search, genre, year, sort and action. */
+.catalog-page > form.catalog-controls[data-catalog-controls] {
+ display: grid !important;
+ grid-template-columns: minmax(280px, 2.2fr) repeat(3, minmax(145px, 1fr)) 104px !important;
+ align-items: end;
+ gap: 14px;
+ width: 100%;
+ max-width: none;
+ padding: 18px 0;
+ margin: 0 0 18px;
+ border: 0;
+ border-top: 1px solid var(--line);
+ border-bottom: 1px solid var(--line);
+ background: transparent;
+ overflow: visible;
+}
+.catalog-page > form.catalog-controls[data-catalog-controls] > .field {
+ display: flex;
+ flex-direction: column;
+ flex: initial;
+ min-width: 0;
+ gap: 6px;
+}
+.catalog-page > form.catalog-controls[data-catalog-controls] > .search-field {
+ min-width: 0;
+}
+.catalog-page > form.catalog-controls[data-catalog-controls] > .field > span {
+ color: var(--muted);
+ font-size: 10px;
+ letter-spacing: .06em;
+}
+.catalog-page > form.catalog-controls[data-catalog-controls] > .field input,
+.catalog-page > form.catalog-controls[data-catalog-controls] > .field select {
+ width: 100%;
+ min-width: 0;
+ min-height: 45px;
+ padding: 10px 13px;
+ border: 1px solid var(--line);
+ border-radius: 0;
+ background: var(--surface);
+ color: var(--text);
+ font: inherit;
+ font-size: 12px;
+}
+.catalog-page > form.catalog-controls[data-catalog-controls] > .field input:focus,
+.catalog-page > form.catalog-controls[data-catalog-controls] > .field select:focus {
+ border-color: var(--accent);
+ outline: none;
+}
+.catalog-page > form.catalog-controls[data-catalog-controls] > .catalog-search-button {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ width: 100%;
+ min-width: 0;
+ min-height: 45px;
+ padding: 0 12px;
+ border: 0;
+ background: var(--accent);
+ color: var(--accent-ink);
+ font: inherit;
+ font-size: 12px;
+ font-weight: 650;
+ white-space: nowrap;
+ cursor: pointer;
+}
+.catalog-page > form.catalog-controls[data-catalog-controls] > .catalog-search-button:hover {
+ filter: brightness(1.07);
+ transform: translateY(-1px);
+}
+.catalog-page > form.catalog-controls[data-catalog-controls] > .catalog-search-button span {
+ font-size: 17px;
+}
+
+/* Shared wide search controls for Search and Explore. */
+.generic-page > form.search-tools[data-global-search] {
+ display: grid !important;
+ grid-template-columns: minmax(320px, 2.3fr) minmax(210px, 1fr) 104px !important;
+ align-items: end;
+ gap: 14px;
+ width: 100%;
+ max-width: none;
+ padding: 18px 0;
+ margin: 0 0 18px;
+ border: 0;
+ border-top: 1px solid var(--line);
+ border-bottom: 1px solid var(--line);
+ background: transparent;
+ overflow: visible;
+}
+.generic-page > form.search-tools[data-global-search] > .field {
+ display: flex;
+ flex-direction: column;
+ flex: initial;
+ min-width: 0;
+ gap: 6px;
+}
+.generic-page > form.search-tools[data-global-search] > .field:first-child {
+ min-width: 0;
+}
+.generic-page > form.search-tools[data-global-search] > .field > span {
+ color: var(--muted);
+ font-size: 10px;
+ letter-spacing: .06em;
+}
+.generic-page > form.search-tools[data-global-search] > .field input,
+.generic-page > form.search-tools[data-global-search] > .field select {
+ width: 100%;
+ min-width: 0;
+ min-height: 45px;
+ padding: 10px 13px;
+ border: 1px solid var(--line);
+ border-radius: 0;
+ background: var(--surface);
+ color: var(--text);
+ font: inherit;
+ font-size: 12px;
+}
+.generic-page > form.search-tools[data-global-search] > .catalog-search-button {
+ width: 100%;
+ min-height: 45px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ padding: 0 12px;
+ border: 0;
+ background: var(--accent);
+ color: var(--accent-ink);
+ font: inherit;
+ font-size: 12px;
+ font-weight: 650;
+ white-space: nowrap;
+ cursor: pointer;
+}
+
+/* Use the entire content width for the shelves and their cards. */
+.catalog-page > .catalog-toolbar {
+ width: 100%;
+ margin-top: 0;
+ margin-bottom: 22px;
+}
+.catalog-page > .media-grid {
+ width: 100%;
+ max-width: none;
+ grid-template-columns: repeat(6, minmax(0, 1fr));
+ gap: 28px 20px;
+}
+.media-grid-home {
+ grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.empty-box {
+ width: 100%;
+ min-width: 0;
+}
+
+/* Other site sections should inherit the same wide page canvas. */
+.admin-page { max-width: 1600px; }
+
+@media (min-width: 1600px) {
+ .catalog-page > .media-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+ .media-grid-home { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+@media (max-width: 1180px) {
+ .catalog-page > .media-grid,
+ .media-grid-home { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+ .catalog-page > form.catalog-controls[data-catalog-controls] {
+  grid-template-columns: minmax(230px, 2fr) repeat(3, minmax(120px, 1fr)) 92px !important;
+  gap: 10px;
+ }
+ .generic-page > form.search-tools[data-global-search] {
+  grid-template-columns: minmax(260px, 2fr) minmax(170px, 1fr) 92px !important;
+  gap: 10px;
+ }
+}
+@media (max-width: 900px) {
+ .catalog-page > .media-grid,
+ .media-grid-home { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+ .catalog-hero { min-height: 220px; padding: 28px 24px; }
+ .catalog-page > form.catalog-controls[data-catalog-controls] {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px;
+  padding: 15px 0;
+ }
+ .catalog-page > form.catalog-controls[data-catalog-controls] > .search-field {
+  grid-column: 1 / -1;
+ }
+ .catalog-page > form.catalog-controls[data-catalog-controls] > .catalog-search-button {
+  width: 100%;
+ }
+ .generic-page > form.search-tools[data-global-search] {
+  grid-template-columns: minmax(0, 1fr) 112px !important;
+  gap: 12px;
+  padding: 15px 0;
+ }
+ .generic-page > form.search-tools[data-global-search] > .field:first-child {
+  grid-column: 1 / -1;
+ }
+ .generic-page > form.search-tools[data-global-search] > .catalog-search-button {
+  width: 100%;
+ }
+}
+@media (max-width: 640px) {
+ :root { --gutter: 16px; }
+ .catalog-page { padding-top: 18px; padding-bottom: 58px; }
+ .catalog-hero { min-height: 205px; margin-top: 17px; padding: 25px 21px; }
+ .catalog-hero h1 { font-size: clamp(48px, 13vw, 62px); }
+ .catalog-lede { max-width: 270px; font-size: 12px; }
+ .catalog-glyph { right: 2%; font-size: 108px; }
+ .catalog-page > .media-grid,
+ .media-grid-home { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 13px; }
+ .catalog-page > form.catalog-controls[data-catalog-controls] { gap: 10px; }
+ .catalog-page > form.catalog-controls[data-catalog-controls] > .field input,
+ .catalog-page > form.catalog-controls[data-catalog-controls] > .field select,
+ .generic-page > form.search-tools[data-global-search] > .field input,
+ .generic-page > form.search-tools[data-global-search] > .field select { min-height: 42px; }
+ .generic-page > form.search-tools[data-global-search] { grid-template-columns:minmax(0, 1fr) 104px !important; }
+ .page-heading { padding: 48px 0 28px; }
+}
