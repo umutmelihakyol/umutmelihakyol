@@ -1,12 +1,166 @@
 {
   "format": "gunlugum-backup",
   "version": 1,
-  "createdAt": "2026-12-15T23:02:51.557Z",
-  "reason": "Oyun kaydı öncesi otomatik yedek",
+  "createdAt": "2026-12-22T05:50:50.298Z",
+  "reason": "Anime kaydı öncesi otomatik yedek",
   "repository": "umutmelihakyol/umutmelihakyol",
   "branch": "main",
   "data": {
     "oyun": [
+      {
+        "id": "mxpb4j0r",
+        "status": "bitirdim",
+        "title": "Grand Theft Auto VI",
+        "image": "https://media.rawg.io/media/games/734/7342a1cd82c8997ec620084ae4c2e7e4.jpg",
+        "platform": "PlayStation 5",
+        "genres": [
+          "Aksiyon"
+        ],
+        "score": 7.5,
+        "finished": "2026-12-01",
+        "recommended": null,
+        "review": "",
+        "note": "",
+        "year": 2026,
+        "favorite": false,
+        "pros": [],
+        "cons": [],
+        "ratings": {
+          "story": 5,
+          "gameplay": 8,
+          "visuals": 9,
+          "audio": 9,
+          "characters": 6,
+          "originality": 7,
+          "pacing": 5
+        },
+        "links": [
+          {
+            "name": "RAWG sayfası",
+            "type": "official",
+            "url": "https://rawg.io/games/grand-theft-aito-vi",
+            "note": ""
+          },
+          {
+            "name": "Resmî site",
+            "type": "official",
+            "url": "https://www.rockstargames.com/VI",
+            "note": ""
+          },
+          {
+            "name": "Reddit topluluğu",
+            "type": "community",
+            "url": "https://www.reddit.com/r/GTA/",
+            "note": ""
+          }
+        ],
+        "repeatHistory": [],
+        "externalMetadata": {
+          "provider": "rawg",
+          "id": 972995,
+          "slug": "grand-theft-aito-vi",
+          "synopsis": "Grand Theft Auto VI is an upcoming action-adventure game developed and published by Rockstar Games. It is due to be the eighth main Grand Theft Auto game, following Grand Theft Auto V (2013), and the sixteenth entry overall. Set within the fictional US state of Leonida, based on Florida, the story follows the romantic criminal duo of Jason Duval and Lucia Caminos. Players will be able to freely roam Leonida's open world, which features the Miami-inspired Vice City.",
+          "website": "https://www.rockstargames.com/VI",
+          "released": "2026-11-19",
+          "updated": "2026-12-15T21:16:15",
+          "background": "https://media.rawg.io/media/games/734/7342a1cd82c8997ec620084ae4c2e7e4.jpg",
+          "backgroundAdditional": "https://media.rawg.io/media/screenshots/ec9/ec9922dc506358d5937d181215b01fd3.jpg",
+          "screenshots": [
+            "https://media.rawg.io/media/screenshots/c5a/c5a192a8bc1b96d6388272be20af78af.jpg",
+            "https://media.rawg.io/media/screenshots/598/5983ffe274a237b33e0f0452364fba78.jpg",
+            "https://media.rawg.io/media/screenshots/384/384241113cb4510774289415d7d6dba1.jpg",
+            "https://media.rawg.io/media/screenshots/4c4/4c47d5e898bda3ce131a8e73db6fe505.jpg",
+            "https://media.rawg.io/media/screenshots/db2/db2c206e7896ddc846c60f5d315ecfc3.jpg",
+            "https://media.rawg.io/media/screenshots/05d/05db79dc3d0b0cc9af3f10135ad78025.jpg"
+          ],
+          "trailers": [],
+          "developers": [
+            "Rockstar Games"
+          ],
+          "publishers": [
+            "Rockstar Games"
+          ],
+          "platforms": [
+            "Xbox Series S/X",
+            "PlayStation 5"
+          ],
+          "genres": [
+            "Action"
+          ],
+          "tags": [
+            "Singleplayer",
+            "Full controller support",
+            "Atmospheric",
+            "Great Soundtrack",
+            "Open World",
+            "Funny",
+            "Sandbox",
+            "Female Protagonist",
+            "Comedy",
+            "Violent",
+            "Third-Person Shooter",
+            "Nudity",
+            "Crime",
+            "3rd-Person Perspective",
+            "Modern",
+            "humor",
+            "criminal",
+            "miami"
+          ],
+          "stores": [],
+          "esrb": "Mature",
+          "gameModes": [
+            "Singleplayer"
+          ],
+          "ratings": {
+            "rawg": 3.95,
+            "rawgCount": 131,
+            "metacritic": null
+          },
+          "achievements": 0,
+          "redditUrl": "https://www.reddit.com/r/GTA/",
+          "links": [
+            {
+              "name": "RAWG sayfası",
+              "type": "official",
+              "url": "https://rawg.io/games/grand-theft-aito-vi",
+              "note": ""
+            },
+            {
+              "name": "Resmî site",
+              "type": "official",
+              "url": "https://www.rockstargames.com/VI",
+              "note": ""
+            },
+            {
+              "name": "Reddit topluluğu",
+              "type": "community",
+              "url": "https://www.reddit.com/r/GTA/",
+              "note": ""
+            }
+          ]
+        },
+        "scoreHistory": [
+          {
+            "date": "2026-12-15",
+            "previousScore": null,
+            "score": 7.5,
+            "reason": "İlk değerlendirme"
+          }
+        ],
+        "updatedAt": "2026-12-15T23:02:48.651Z",
+        "installProfiles": [],
+        "hours": 40,
+        "developer": "Rockstar Games",
+        "acquisitionType": null,
+        "purchasePrice": null,
+        "purchaseCurrency": "TRY",
+        "purchaseStore": "",
+        "purchaseDate": null,
+        "listPrice": null,
+        "ownershipStatus": null,
+        "purchaseNote": ""
+      },
       {
         "id": "mwjnrx02",
         "status": "bitirdim",
