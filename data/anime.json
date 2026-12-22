@@ -1363,7 +1363,7 @@
   },
   {
     "id": "mvk1ifbb",
-    "status": "oynuyorum",
+    "status": "bitirdim",
     "title": "That Time I Got Reincarnated as a Slime",
     "image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101280-tDxCVJm714nt.jpg",
     "platform": "",
@@ -1373,57 +1373,42 @@
       "Komedi",
       "Fantastik"
     ],
-    "score": null,
-    "finished": null,
-    "recommended": null,
+    "score": 8.5,
+    "finished": "2026-12-01",
+    "recommended": true,
     "review": "",
     "note": "",
     "year": 2018,
-    "favorite": false,
+    "favorite": true,
     "pros": [],
     "cons": [],
     "links": [
       {
         "name": "MyAnimeList sayfası",
-        "url": "https://myanimelist.net/anime/37430"
+        "type": "other",
+        "url": "https://myanimelist.net/anime/37430",
+        "note": ""
       }
     ],
     "repeatHistory": [],
-    "updatedAt": "2026-11-19T05:27:33.859Z",
+    "scoreHistory": [
+      {
+        "date": "2026-12-22",
+        "previousScore": null,
+        "score": 8.5,
+        "reason": "İlk değerlendirme"
+      }
+    ],
+    "updatedAt": "2026-12-22T05:50:48.042Z",
     "episodes": 24,
     "studio": "8-bit",
     "tracking": {
-      "currentEpisode": 17,
-      "watchedEpisodes": 17,
-      "updatedAt": "2026-11-19T05:27:33.859Z",
+      "currentEpisode": 24,
+      "watchedEpisodes": 24,
+      "updatedAt": "2026-12-22T05:50:48.042Z",
       "source": "myanimelist",
       "lastWatchedAt": "2026-11-08T12:58:11+00:00"
-    },
-    "malId": 37430,
-    "malScore": null,
-    "malListStatus": "watching",
-    "malFormat": "tv",
-    "malIsRewatching": false,
-    "malStartDate": "2026-10-25",
-    "malFinishDate": "",
-    "malTimesRewatched": 0,
-    "malLastUpdatedAt": "2026-11-08T12:58:11+00:00",
-    "malAlternativeTitles": [
-      "That Time I Got Reincarnated as a Slime",
-      "転生したらスライムだった件",
-      "TenSura"
-    ],
-    "malGlobalScore": 8.12,
-    "malRank": 585,
-    "malPopularity": 76,
-    "malSynopsis": "Thirty-seven-year-old Satoru Mikami is a typical corporate worker, who is perfectly content with his monotonous lifestyle in Tokyo, other than failing to nail down a girlfriend even once throughout his life. In the midst of a casual encounter with his colleague, he falls victim to a random assailant on the streets and is stabbed. However, while succumbing to his injuries, a peculiar voice echoes in his mind, and recites a bunch of commands which the dying man cannot make sense of.\n\nWhen Satoru regains consciousness, he discovers that he has reincarnated as a goop of slime in an unfamiliar realm. In doing so, he acquires newfound skills—notably, the power to devour anything and mimic its appearance and abilities. He then stumbles upon the sealed Catastrophe-level monster \"Storm Dragon\" Veldora who had been sealed away for the past 300 years for devastating a town to ashes. Sympathetic to his predicament, Satoru befriends him, promising to assist in destroying the seal. In return, Veldora bestows upon him the name Rimuru Tempest to grant him divine protection. \n\nNow, liberated from the mundanities of his past life, Rimuru embarks on a fresh journey with a distinct goal in mind. As he grows accustomed to his new physique, his gooey antics ripple throughout the world, gradually altering his fate.\n\n[Written by MAL Rewrite]",
-    "malSource": "manga",
-    "malRating": "pg_13",
-    "malBroadcast": "tuesday",
-    "malAverageEpisodeDuration": 1420,
-    "malStartSeason": "fall 2018",
-    "myAnimeListUrl": "https://myanimelist.net/anime/37430",
-    "sourceDescription": "Thirty-seven-year-old Satoru Mikami is a typical corporate worker, who is perfectly content with his monotonous lifestyle in Tokyo, other than failing to nail down a girlfriend even once throughout his life. In the midst of a casual encounter with his colleague, he falls victim to a random assailant on the streets and is stabbed. However, while succumbing to his injuries, a peculiar voice echoes in his mind, and recites a bunch of commands which the dying man cannot make sense of.\n\nWhen Satoru regains consciousness, he discovers that he has reincarnated as a goop of slime in an unfamiliar realm. In doing so, he acquires newfound skills—notably, the power to devour anything and mimic its appearance and abilities. He then stumbles upon the sealed Catastrophe-level monster \"Storm Dragon\" Veldora who had been sealed away for the past 300 years for devastating a town to ashes. Sympathetic to his predicament, Satoru befriends him, promising to assist in destroying the seal. In return, Veldora bestows upon him the name Rimuru Tempest to grant him divine protection. \n\nNow, liberated from the mundanities of his past life, Rimuru embarks on a fresh journey with a distinct goal in mind. As he grows accustomed to his new physique, his gooey antics ripple throughout the world, gradually altering his fate.\n\n[Written by MAL Rewrite]"
+    }
   },
   {
     "id": "mvj3sfoi",
