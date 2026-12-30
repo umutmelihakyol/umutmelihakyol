@@ -1240,7 +1240,7 @@ if(!window.CONFIG)gsay('scripts/config.js yüklenemedi. Dosya yolunu kontrol et 
 else if(!C.owner||!C.repo)gsay('config.js içindeki owner/repo alanları boş.',1);
 if(!window.CATS||!Object.keys(CATS).length)gsay('scripts/categories.js yüklenemedi. Dosya yolunu kontrol et ve Ctrl+F5 ile yeniden yükle.',1);
 if(!vaultReady||location.hash==='#kurulum'){$('#login').hidden=true;$('#setup').hidden=false}
-else if(T)unlock();
+else if(T)queueMicrotask(unlock); // betiğin kalanı tanımlandıktan sonra çalışsın
 
 /* SEKME GEÇİŞLERİ */
 $$('.tab-btn').forEach(btn=>{
@@ -3194,6 +3194,7 @@ $('#saveRawFileBtn').onclick=async()=>{
 </script>
 
 
+<script src="../scripts/admin-lock.js?v=1"></script>
 <script src="../scripts/site-editor-admin.js?v=3"></script>
 <script src="../scripts/yearly-favorites-admin.js?v=1"></script>
 <script src="../scripts/franchise-admin.js?v=3"></script>
